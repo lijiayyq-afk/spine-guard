@@ -547,11 +547,11 @@ function startAutoCoach(exId) {
   coach = {
     active: true, paused: false, timer: null,
     exId, setIdx: startSet, repIdx: 1,
-    phase: 'prep', remain: 5, total: 5
+    phase: 'prep', remain: 10, total: 10
   };
   document.getElementById('timerBar').classList.add('show');
   document.getElementById('coachPauseBtn').textContent = '⏸ 暂停';
-  speakText(`准备开始，${ex.name.split(' ')[0]}，${getSetLabel(ex, startSet)}`);
+  speakText(`请放下手机摆好姿势，10秒后开始，${ex.name.split(' ')[0]}，${getSetLabel(ex, startSet)}`);
   playBeat('tick');
   updateCoachUI();
 
