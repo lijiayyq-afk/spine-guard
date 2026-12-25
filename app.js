@@ -17,8 +17,8 @@ const EXERCISES = {
     sets: 2, reps: '保持 5 秒 × 10 次（纯徒手）', restSec: 30,
     coach: { reps: 10, holdSec: 5, relaxSec: 3, holdCue: '水平收下巴保持', relaxCue: '轻柔放松' },
     videos: [
-      { label: '脊博士鹏哥·纯徒手矫正', url: 'https://www.bilibili.com/video/BV1PoFXe1EMb/' },
-      { label: '骨立舒·徒手曲度恢复', url: 'https://www.bilibili.com/video/BV1WE411P7hJ/' }
+      { label: '靠墙收下巴·精炼示范', url: 'https://www.bilibili.com/video/BV1gZJ7zKE8r/' },
+      { label: '深层颈屈肌训练详解', url: 'https://www.bilibili.com/video/BV1HTP4zMEJL/' }
     ],
     rightFeel: '喉咙后方深处微微发酸，后脑勺向上拉长，后颈放松。',
     wrongFeel: '变成低头看胸口，或脖子表面青筋暴起、后颈发紧。',
