@@ -89,16 +89,17 @@ const EXERCISES = {
   }
 };
 
-// 0=周日, 1=周一 ... 6=周六
+// 0=周日, 1=周一 ... 6=周六（已按周五起步整体平移 7 天循环）
 const SCHEDULE = {
-  1: { dow: '周一', title: '颈背 + 腰腹治本日', desc: '重点激活颈深屈肌、中下背与深层核心，约 20 分钟', list: [1, 2, 3, 4, 5] },
-  2: { dow: '周二', title: '1kg哑铃塑形 + 护腰臀桥日', desc: '扶椅护腰练出紧致背与手臂线条，强化臀肌卸载腰压', list: [1, 6, 7, 8] },
-  3: { dow: '周三', title: '颈背 + 腰腹治本日', desc: '巩固肩胛稳定与脊柱深层保护壳，约 20 分钟', list: [1, 2, 3, 4, 5] },
-  4: { dow: '周四', title: '主动恢复日 🌿', desc: '快走 30 分钟或仰泳；在家也可只做 2 分钟收下巴和翻书', list: [1, 2] },
-  5: { dow: '周五', title: '颈背 + 腰腹治本日', desc: '工作日收官，彻底松解一周伏案累积的颈腰紧张', list: [1, 2, 3, 4, 5] },
-  6: { dow: '周六', title: '1kg哑铃塑形 + 护腰臀桥日', desc: '利用周末从容雕刻上肢线条与强壮臀肌，约 20 分钟', list: [1, 6, 7, 8] },
-  0: { dow: '周日', title: '完全休息日 ☁️', desc: '肌肉在休息中生长修复！今天好好放松，保持日常护脊姿势即可', list: [] }
+  5: { dow: '周五', title: '颈背 + 腰腹治本日', desc: '第1天起步！重点激活颈深屈肌、中下背与深层核心，约 20 分钟', list: [1, 2, 3, 4, 5] },
+  6: { dow: '周六', title: '1kg哑铃塑形 + 护腰臀桥日', desc: '扶椅护腰练出紧致背与手臂线条，强化臀肌卸载腰压，约 20 分钟', list: [1, 6, 7, 8] },
+  0: { dow: '周日', title: '颈背 + 腰腹治本日', desc: '巩固肩胛稳定与脊柱深层保护壳，约 20 分钟', list: [1, 2, 3, 4, 5] },
+  1: { dow: '周一', title: '主动恢复日 🌿', desc: '快走 30 分钟或仰泳；在家也可只做 2 分钟收下巴和翻书', list: [1, 2] },
+  2: { dow: '周二', title: '颈背 + 腰腹治本日', desc: '强化颈深屈肌与核心稳定性，缓解工作日伏案紧张，约 20 分钟', list: [1, 2, 3, 4, 5] },
+  3: { dow: '周三', title: '1kg哑铃塑形 + 护腰臀桥日', desc: '雕刻上肢紧致线条与强壮臀肌，保护腰椎，约 20 分钟', list: [1, 6, 7, 8] },
+  4: { dow: '周四', title: '完全休息日 ☁️', desc: '肌肉在休息中生长修复！今天好好放松，保持日常护脊姿势即可', list: [] }
 };
+const WEEK_ORDER = [5, 6, 0, 1, 2, 3, 4];
 
 const HABITS = [
   '电脑屏幕上沿与眼睛齐平，手肘有桌面支撑',
@@ -201,9 +202,8 @@ function renderToday() {
     ? '🌱 第1-2周：神经激活期（YWTL徒手）'
     : '💪 第3-4周：稳步强化期（YWTL可持1kg哑铃）';
 
-  // 灵活调休条
-  const order = [1, 2, 3, 4, 5, 6, 0];
-  document.getElementById('daySwitcher').innerHTML = order.map(d => {
+  // 灵活调休条（从周五起步排序）
+  document.getElementById('daySwitcher').innerHTML = WEEK_ORDER.map(d => {
     const isToday = d === new Date().getDay();
     return `<button class="day-chip ${d === activeDow ? 'active' : ''}" onclick="overrideDay(${d})">${SCHEDULE[d].dow}${isToday ? '(今)' : ''}</button>`;
   }).join('');
@@ -496,8 +496,7 @@ function toggleSitReminder() {
 
 // ================== 渲染全方案 Tab ==================
 function renderPlanTab() {
-  const order = [1, 2, 3, 4, 5, 6, 0];
-  document.getElementById('weekOverview').innerHTML = order.map(d => {
+  document.getElementById('weekOverview').innerHTML = WEEK_ORDER.map(d => {
     const p = SCHEDULE[d];
     return `<div style="display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--border);">
       <strong style="width:42px; color:var(--primary);">${p.dow}</strong>
