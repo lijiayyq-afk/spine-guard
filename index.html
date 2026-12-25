@@ -296,8 +296,8 @@
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .bottom-nav-inner {
-      max-width: 600px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      max-width: 640px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
     }
     .nav-btn {
       border: none; background: transparent; padding: 5px 4px; border-radius: 10px;
@@ -418,7 +418,12 @@
       </div>
     </section>
 
-    <!-- ================= TAB 2: 全方案 ================= -->
+    <!-- ================= TAB 2: 纠姿与百科 ================= -->
+    <section id="tab-guide" class="tab-panel">
+      <div id="guideRoot"></div>
+    </section>
+
+    <!-- ================= TAB 3: 全方案 ================= -->
     <section id="tab-plan" class="tab-panel">
       <div class="card">
         <div class="card-head">
@@ -562,6 +567,7 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="today" onclick="switchTab('today')"><span class="ico">🧘‍♀️</span>今日练</button>
+      <button class="nav-btn" data-tab="guide" onclick="switchTab('guide')"><span class="ico">🪞</span>纠姿百科</button>
       <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')"><span class="ico">📋</span>全方案</button>
       <button class="nav-btn" data-tab="muscle" onclick="switchTab('muscle')"><span class="ico">🧊</span>肌肉图</button>
       <button class="nav-btn" data-tab="log" onclick="switchTab('log')"><span class="ico">📅</span>打卡录</button>
@@ -573,7 +579,8 @@
     <div id="modalBox" class="modal-box" onclick="event.stopPropagation()"></div>
   </div>
 
-  <script src="./muscle3d.js?v=12"></script>
-  <script src="./app.js?v=12"></script>
+  <script src="./muscle3d.js?v=13"></script>
+  <script src="./guide.js?v=13"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>

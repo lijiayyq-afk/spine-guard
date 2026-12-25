@@ -289,6 +289,8 @@ function switchTab(tab) {
   document.getElementById('tab-' + tab).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tab !== 'guide' && window.GuideModule) GuideModule.stopCamera();
+  if (tab === 'guide' && window.GuideModule) GuideModule.render();
   if (tab === 'muscle' && window.Muscle3D) setTimeout(() => Muscle3D.init(), 50);
   if (tab === 'log') { renderStats(); renderCalendar(); drawTrendChart(); }
 }
@@ -364,6 +366,7 @@ function renderToday() {
           </div>
           <div class="ex-actions" style="margin-top:9px;">
             <button class="btn btn-primary" onclick="startAutoCoach(${id})">▶️ 全自动语音跟练</button>
+            <button class="btn btn-amber" onclick="window.GuideModule && GuideModule.openForExercise(${id})">🪞 纠姿自检</button>
             ${videoBtns}
           </div>
           <div id="tip-${id}" class="ex-tips">
@@ -1034,7 +1037,7 @@ function closeModal() { document.getElementById('modalMask').classList.remove('s
 renderToday();
 renderPlanTab();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=12').then(reg => {
+  navigator.serviceWorker.register('./sw.js?v=13').then(reg => {
     reg.update();
   }).catch(() => {});
   let swReloaded = false;
