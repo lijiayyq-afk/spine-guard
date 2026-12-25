@@ -1,9 +1,9 @@
-const CACHE_NAME = 'spine-guard-v11';
+const CACHE_NAME = 'spine-guard-v12';
 const ASSETS = [
   './',
   './index.html',
-  './app.js',
-  './muscle3d.js',
+  './app.js?v=12',
+  './muscle3d.js?v=12',
   './manifest.json',
   './assets/icon.svg',
   './assets/cervical_3d.jpg'
@@ -23,11 +23,11 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 网络优先策略：有网时始终拿最新更新，断网时走本地离线缓存
+// 强制网络优先（绕过HTTP旧缓存），断网时再走离线缓存
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request, { cache: 'no-cache' }).then((res) => {
       if (res && res.status === 200 && res.type === 'basic') {
         const copy = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));

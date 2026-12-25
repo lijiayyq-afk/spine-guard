@@ -1034,5 +1034,11 @@ function closeModal() { document.getElementById('modalMask').classList.remove('s
 renderToday();
 renderPlanTab();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js?v=12').then(reg => {
+    reg.update();
+  }).catch(() => {});
+  let swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!swReloaded) { swReloaded = true; location.reload(); }
+  });
 }
