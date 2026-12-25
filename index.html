@@ -173,17 +173,36 @@
     .ex-tips.open { display: block; }
     .ex-tips p { margin: 4px 0; }
 
-    /* 悬浮计时器条 */
+    /* 全自动语音私教悬浮面板 */
     .timer-bar {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 40;
-      width: calc(100% - 28px); max-width: 520px;
-      background: #1c2b24; color: #fff; border-radius: 16px;
-      padding: 11px 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.24);
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      width: calc(100% - 24px); max-width: 540px;
+      background: #172720; color: #fff; border-radius: 18px;
+      padding: 13px 15px; box-shadow: 0 12px 34px rgba(0,0,0,0.32);
+      display: none; flex-direction: column; gap: 9px;
+      border: 1px solid rgba(122, 229, 190, 0.25);
     }
     .timer-bar.show { display: flex; }
-    .timer-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #7ae5be; }
+    .coach-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .coach-phase {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(122, 229, 190, 0.2); color: #7ae5be;
+    }
+    .coach-phase.rest { background: rgba(251, 191, 36, 0.22); color: #fcd34d; }
+    .coach-phase.relax { background: rgba(147, 197, 253, 0.22); color: #93c5fd; }
+    .timer-time { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: #7ae5be; line-height: 1; }
+    .coach-progress-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .coach-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #7ae5be); transition: width 0.25s linear; }
+    .coach-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .coach-btn {
+      flex: 1; padding: 7px 8px; border-radius: 10px; border: none;
+      background: rgba(255,255,255,0.13); color: #fff; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center;
+    }
+    .coach-btn.primary { background: #2f7d65; }
+    .coach-btn.danger { background: #d94646; }
 
     /* 习惯清单 */
     .habit-item {
@@ -518,15 +537,24 @@
     </section>
   </main>
 
-  <!-- 悬浮计时器 -->
+  <!-- 全自动语音私教悬浮面板 -->
   <div id="timerBar" class="timer-bar">
-    <div>
-      <div id="timerTitle" style="font-size:12px; opacity:0.85;">保持计时</div>
-      <div id="timerTime" class="timer-time">00:05</div>
+    <div class="coach-top">
+      <div style="min-width:0;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span id="coachPhaseBadge" class="coach-phase">准备就绪</span>
+          <span id="coachStepText" style="font-size:12px; opacity:0.85;">第1组 · 第1次</span>
+        </div>
+        <div id="timerTitle" style="font-size:14px; font-weight:700; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">自动语音跟练</div>
+      </div>
+      <div id="timerTime" class="timer-time">05</div>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border:none;" onclick="restartTimer()">重来</button>
-      <button class="btn" style="background:#d94646; color:#fff; border:none;" onclick="stopTimer()">关闭</button>
+    <div class="coach-progress-track"><div id="coachProgress" class="coach-progress-fill"></div></div>
+    <div class="coach-controls">
+      <button id="coachVoiceBtn" class="coach-btn" onclick="toggleCoachVoice()">🔊 语音:开</button>
+      <button id="coachPauseBtn" class="coach-btn primary" onclick="toggleCoachPause()">⏸ 暂停</button>
+      <button class="coach-btn" onclick="skipCoachPhase()">⏭ 跳过阶段</button>
+      <button class="coach-btn danger" onclick="stopCoach()">✕ 结束</button>
     </div>
   </div>
 

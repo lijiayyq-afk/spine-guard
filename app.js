@@ -2,7 +2,8 @@
 const EXERCISES = {
   1: {
     id: 1, name: '侧卧胸椎翻书 (Open Book)', target: '胸椎灵活性 · 胸前筋膜放松',
-    sets: 2, reps: '每侧 8~10 次', holdSec: 0, restSec: 25,
+    sets: 2, reps: '每侧 8 次', restSec: 20,
+    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '吐气翻书打开', relaxCue: '吸气缓慢合上' },
     videos: [
       { label: '凯圣王详细讲解', url: 'https://www.bilibili.com/video/BV1k4YXznErX/' },
       { label: '46秒精简版', url: 'https://www.bilibili.com/video/BV1aM4y1378Y/' }
@@ -13,17 +14,20 @@ const EXERCISES = {
   },
   2: {
     id: 2, name: '仰卧/靠墙收下巴 (Chin Tuck)', target: '颈深屈肌（保护 C4-C7，恢复曲度）',
-    sets: 2, reps: '保持 5 秒 × 10~12 次', holdSec: 5, restSec: 30,
+    sets: 2, reps: '保持 5 秒 × 10 次（纯徒手）', restSec: 30,
+    coach: { reps: 10, holdSec: 5, relaxSec: 3, holdCue: '水平收下巴保持', relaxCue: '轻柔放松' },
     videos: [
-      { label: 'A光运动康复示范', url: 'https://www.bilibili.com/video/BV1i3YPzTE1u/' }
+      { label: '脊博士鹏哥·纯徒手矫正', url: 'https://www.bilibili.com/video/BV1PoFXe1EMb/' },
+      { label: '骨立舒·徒手曲度恢复', url: 'https://www.bilibili.com/video/BV1WE411P7hJ/' }
     ],
     rightFeel: '喉咙后方深处微微发酸，后脑勺向上拉长，后颈放松。',
     wrongFeel: '变成低头看胸口，或脖子表面青筋暴起、后颈发紧。',
-    tip: '平躺屈膝最容易找感觉：下巴水平向后轻轻平移（挤出微双下巴），视线始终平视。'
+    tip: '无需任何器械！平躺屈膝或背靠墙，下巴水平向后轻轻平移（挤出微双下巴），视线始终平视。'
   },
   3: {
     id: 3, name: 'YWTL 肩胛稳定训练', target: '中下斜方肌 · 菱形肌 · 肩袖肌群',
-    sets: 2, reps: '每组 8~10 次（顶峰停 3 秒）', holdSec: 3, restSec: 35,
+    sets: 2, reps: '每组 8 次（顶峰停 3 秒）', restSec: 35,
+    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '沉肩夹背保持', relaxCue: '缓慢放下' },
     phaseNote1: '🌱 第1-2周：请全程【徒手】练习，专注沉肩夹背！',
     phaseNote2: '💪 第3-4周进阶：可手握【1kg哑铃】做站姿微俯身或俯卧 YWTL。',
     videos: [
@@ -35,7 +39,8 @@ const EXERCISES = {
   },
   4: {
     id: 4, name: '死虫式 (Dead Bug)', target: '腹横肌（360° 天然护腰带，护 L5-S1）',
-    sets: 3, reps: '每侧交替 8~10 次', holdSec: 0, restSec: 35,
+    sets: 3, reps: '每侧交替 8 次', restSec: 35,
+    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '呼气缓慢伸展', relaxCue: '吸气收回' },
     videos: [
       { label: '首桐康复小周保姆级', url: 'https://www.bilibili.com/video/BV1rS411P75A/' },
       { label: '李款医生铂金版', url: 'https://www.bilibili.com/video/BV1zYL8zTEcV/' }
@@ -46,7 +51,8 @@ const EXERCISES = {
   },
   5: {
     id: 5, name: '鸟狗式 (Bird Dog)', target: '多裂肌（锁稳腰椎节段）',
-    sets: 2, reps: '每侧 8~10 次（顶峰停 3 秒）', holdSec: 3, restSec: 30,
+    sets: 2, reps: '每侧 8 次（顶峰停 3 秒）', restSec: 30,
+    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '对侧伸展保持', relaxCue: '缓慢收回换边' },
     videos: [
       { label: '李款医生详解', url: 'https://www.bilibili.com/video/BV1bKKVzEEHP/' },
       { label: '2分钟精简版', url: 'https://www.bilibili.com/video/BV1dAZqYUEFX/' }
@@ -57,7 +63,8 @@ const EXERCISES = {
   },
   6: {
     id: 6, name: '1kg 哑铃单臂扶椅划船', target: '中下背 · 背阔肌（扶椅护腰）',
-    sets: 3, reps: '每侧 15 次', holdSec: 0, restSec: 30,
+    sets: 3, reps: '每侧 12 次', restSec: 30,
+    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手肘后拉夹背', relaxCue: '缓慢下放' },
     videos: [
       { label: '拿铁孙同学教学', url: 'https://www.bilibili.com/video/BV1M1421t7ez/' }
     ],
@@ -67,7 +74,8 @@ const EXERCISES = {
   },
   7: {
     id: 7, name: '1kg 哑铃护脊手臂组合', target: '肱二头肌（锤式弯举）+ 肱三头肌（扶椅臂屈伸）',
-    sets: 3, reps: '两个动作各 15 次', holdSec: 0, restSec: 30,
+    sets: 3, reps: '各 12 次', restSec: 30,
+    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手臂发力收缩', relaxCue: '控制还原' },
     videos: [
       { label: '锤式弯举教学', url: 'https://www.bilibili.com/video/BV1snhrebEzr/' },
       { label: '俯身臂屈伸/拜拜肉', url: 'https://www.bilibili.com/video/BV1vr4y1a7Wd/' }
@@ -78,7 +86,8 @@ const EXERCISES = {
   },
   8: {
     id: 8, name: '不腰酸版臀桥 (Glute Bridge)', target: '臀大肌 · 臀中肌（替 L5-S1 分担承重）',
-    sets: 3, reps: '15 次（顶峰夹臀 2 秒）', holdSec: 2, restSec: 30,
+    sets: 3, reps: '12 次（顶峰夹臀 2 秒）', restSec: 30,
+    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '顶起夹紧臀部', relaxCue: '逐节缓慢下放' },
     videos: [
       { label: '婷子超详细防腰酸', url: 'https://www.bilibili.com/video/BV17m4y1r7mW/' },
       { label: '詹sir腰突深度剖析', url: 'https://www.bilibili.com/video/BV1oqRNYsEZB/' }
@@ -149,24 +158,81 @@ function saveState() {
   catch (e) { alert('本地存储空间不足，建议导出备份后清理部分旧照片。'); }
 }
 
-// ================== Web Audio 柔和提示音 ==================
-function playDing(count = 1) {
+// ================== Web Audio 柔和音效 + 闹钟铃声 + 中文语音 ==================
+let sharedAudioCtx = null;
+function getAudioCtx() {
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    for (let i = 0; i < count; i++) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(i === 0 ? 880 : 1174, ctx.currentTime + i * 0.22);
-      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
-      gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + i * 0.22 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.45);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.22);
-      osc.stop(ctx.currentTime + i * 0.22 + 0.5);
+    if (!sharedAudioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      sharedAudioCtx = new AudioCtx();
+    }
+    if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+    return sharedAudioCtx;
+  } catch (e) { return null; }
+}
+
+function playTone(freq = 880, dur = 0.22, vol = 0.22, delay = 0, type = 'sine') {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + dur + 0.04);
+}
+
+function playDing(count = 1) {
+  for (let i = 0; i < count; i++) playTone(i === 0 ? 880 : 1174, 0.35, 0.24, i * 0.2);
+}
+
+function playBeat(kind) {
+  if (kind === 'tick') playTone(660, 0.08, 0.14);
+  else if (kind === 'hold') { playTone(880, 0.18, 0.24, 0); playTone(1046, 0.22, 0.24, 0.12); }
+  else if (kind === 'relax') playTone(523, 0.28, 0.2);
+  else if (kind === 'setDone') { playTone(587, 0.2, 0.24, 0); playTone(880, 0.2, 0.24, 0.15); playTone(1174, 0.4, 0.26, 0.3); }
+  else if (kind === 'alarm') {
+    // 清脆悦耳连环风铃闹钟（每次约1.4秒）
+    const notes = [880, 1174, 1318, 1174, 1568];
+    notes.forEach((f, idx) => playTone(f, 0.35, 0.35, idx * 0.18, 'triangle'));
+  }
+}
+
+let coachVoiceEnabled = true;
+function speakText(text) {
+  if (!coachVoiceEnabled) return;
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.05;
+      u.volume = 1.0;
+      window.speechSynthesis.speak(u);
     }
   } catch (e) {}
+}
+
+function vibratePhone(pattern) {
+  try {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  } catch (e) {}
+}
+
+let wakeLockObj = null;
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator && !wakeLockObj) {
+      wakeLockObj = await navigator.wakeLock.request('screen');
+    }
+  } catch (e) {}
+}
+function releaseWakeLock() {
+  try { if (wakeLockObj) { wakeLockObj.release(); wakeLockObj = null; } } catch (e) {}
 }
 
 // ================== Tab 切换 ==================
@@ -248,8 +314,7 @@ function renderToday() {
             <div class="sets-row">${dotsHtml}</div>
           </div>
           <div class="ex-actions" style="margin-top:9px;">
-            ${ex.holdSec ? `<button class="btn btn-primary" onclick="startTimer('${ex.name} · 保持', ${ex.holdSec})">⏱️ ${ex.holdSec}秒保持</button>` : ''}
-            <button class="btn btn-amber" onclick="startTimer('组间休息 · 放松肩颈', ${ex.restSec})">☕ 休${ex.restSec}秒</button>
+            <button class="btn btn-primary" onclick="startAutoCoach(${id})">▶️ 全自动语音跟练</button>
             ${videoBtns}
           </div>
           <div id="tip-${id}" class="ex-tips">
@@ -424,74 +489,305 @@ function submitCheckin() {
   `);
 }
 
-// ================== 悬浮动作/休息计时器 ==================
-let timerInterval = null, timerRemain = 0, timerInitSec = 0;
+// ================== 全自动语音+音效私教跟练引擎（解放双手） ==================
+let coach = {
+  active: false, paused: false, timer: null,
+  exId: null, setIdx: 0, repIdx: 0,
+  phase: 'prep', // prep | hold | relax | rest
+  remain: 0, total: 5
+};
 
-function startTimer(title, sec) {
-  clearInterval(timerInterval);
-  timerInitSec = sec; timerRemain = sec;
-  document.getElementById('timerTitle').textContent = title;
+function startAutoCoach(exId) {
+  getAudioCtx();
+  requestWakeLock();
+  const ex = EXERCISES[exId];
+  if (!ex) return;
+  clearInterval(coach.timer);
+
+  // 自动从未完成的那一组开始，如果全做完则从第1组开始
+  const doneArr = (state.setsDone[todayStr] && state.setsDone[todayStr][exId]) || [];
+  let startSet = 0;
+  for (let i = 0; i < ex.sets; i++) { if (!doneArr.includes(i)) { startSet = i; break; } }
+
+  coach = {
+    active: true, paused: false, timer: null,
+    exId, setIdx: startSet, repIdx: 1,
+    phase: 'prep', remain: 5, total: 5
+  };
   document.getElementById('timerBar').classList.add('show');
-  updateTimerDisplay();
-  timerInterval = setInterval(() => {
-    timerRemain--;
-    updateTimerDisplay();
-    if (timerRemain <= 0) {
-      clearInterval(timerInterval);
-      playDing(2);
-      document.getElementById('timerTitle').textContent = '✓ 计时完成！';
+  document.getElementById('coachPauseBtn').textContent = '⏸ 暂停';
+  speakText(`准备开始，${ex.name.split(' ')[0]}，第${startSet + 1}组`);
+  playBeat('tick');
+  updateCoachUI();
+
+  coach.timer = setInterval(coachTick, 1000);
+}
+
+function coachTick() {
+  if (!coach.active || coach.paused) return;
+  const ex = EXERCISES[coach.exId];
+  const cfg = ex.coach;
+
+  coach.remain--;
+  if (coach.remain > 0) {
+    // 读秒与柔和节拍音
+    if (coach.phase === 'prep' && coach.remain <= 3) { playBeat('tick'); speakText(String(coach.remain)); }
+    else if (coach.phase === 'hold') {
+      if (coach.remain <= 3) { playBeat('tick'); speakText(String(coach.remain)); }
+      else playBeat('tick');
+    } else if (coach.phase === 'rest' && coach.remain <= 5) {
+      playBeat('tick');
+      if (coach.remain === 5) speakText(`还有5秒，准备第${coach.setIdx + 2}组`);
+      else if (coach.remain <= 3) speakText(String(coach.remain));
     }
-  }, 1000);
+    updateCoachUI();
+    return;
+  }
+
+  // 进入下一个阶段
+  advanceCoachPhase();
 }
 
-function restartTimer() {
-  if (timerInitSec > 0) startTimer(document.getElementById('timerTitle').textContent.replace('✓ 计时完成！', '再次计时'), timerInitSec);
+function advanceCoachPhase() {
+  const ex = EXERCISES[coach.exId];
+  const cfg = ex.coach;
+
+  if (coach.phase === 'prep') {
+    coach.phase = 'hold'; coach.repIdx = 1;
+    coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
+    playBeat('hold');
+    speakText(`第1次，${cfg.holdCue}`);
+  } else if (coach.phase === 'hold') {
+    coach.phase = 'relax';
+    coach.remain = cfg.relaxSec; coach.total = cfg.relaxSec;
+    playBeat('relax');
+    speakText(cfg.relaxCue);
+  } else if (coach.phase === 'relax') {
+    if (coach.repIdx < cfg.reps) {
+      coach.repIdx++;
+      coach.phase = 'hold';
+      coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
+      playBeat('hold');
+      speakText(`第${coach.repIdx}次，${cfg.holdCue}`);
+    } else {
+      // 本组全部完成，自动勾选该组圆点！
+      markSetDoneAuto(coach.exId, coach.setIdx);
+      playBeat('setDone');
+      vibratePhone([200, 120, 200]);
+
+      if (coach.setIdx + 1 < ex.sets) {
+        coach.phase = 'rest';
+        coach.remain = ex.restSec; coach.total = ex.restSec;
+        speakText(`第${coach.setIdx + 1}组完成！休息${ex.restSec}秒，放松一下肩颈`);
+      } else {
+        speakText(`太棒了！${ex.name.split(' ')[0]}全部完成！`);
+        stopCoach(true);
+        return;
+      }
+    }
+  } else if (coach.phase === 'rest') {
+    coach.setIdx++;
+    coach.repIdx = 1;
+    coach.phase = 'hold';
+    coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
+    playBeat('hold');
+    speakText(`第${coach.setIdx + 1}组，第1次，${cfg.holdCue}`);
+  }
+  updateCoachUI();
 }
 
-function stopTimer() {
-  clearInterval(timerInterval);
+function markSetDoneAuto(exId, setIdx) {
+  if (!state.setsDone[todayStr]) state.setsDone[todayStr] = {};
+  const arr = state.setsDone[todayStr][exId] || [];
+  if (!arr.includes(setIdx)) {
+    arr.push(setIdx);
+    state.setsDone[todayStr][exId] = arr;
+    saveState();
+    renderToday();
+  }
+}
+
+function updateCoachUI() {
+  const ex = EXERCISES[coach.exId];
+  if (!ex) return;
+  const cfg = ex.coach;
+  const badge = document.getElementById('coachPhaseBadge');
+  const stepTxt = document.getElementById('coachStepText');
+  const title = document.getElementById('timerTitle');
+  const timeEl = document.getElementById('timerTime');
+  const prog = document.getElementById('coachProgress');
+
+  const phaseMap = {
+    prep:  { text: '⏳ 准备摆好姿势', cls: 'coach-phase' },
+    hold:  { text: `🔥 ${cfg.holdCue}`, cls: 'coach-phase' },
+    relax: { text: `🌿 ${cfg.relaxCue}`, cls: 'coach-phase relax' },
+    rest:  { text: '☕ 组间休息', cls: 'coach-phase rest' }
+  };
+  const info = phaseMap[coach.phase];
+  badge.textContent = info.text;
+  badge.className = info.cls;
+  stepTxt.textContent = coach.phase === 'rest'
+    ? `已完成第${coach.setIdx + 1}/${ex.sets}组`
+    : `第${coach.setIdx + 1}/${ex.sets}组 · 第${coach.repIdx}/${cfg.reps}次`;
+  title.textContent = ex.name;
+  timeEl.textContent = String(Math.max(0, coach.remain)).padStart(2, '0') + 's';
+  const pct = coach.total > 0 ? ((coach.total - coach.remain) / coach.total) * 100 : 0;
+  prog.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+}
+
+function toggleCoachPause() {
+  coach.paused = !coach.paused;
+  document.getElementById('coachPauseBtn').textContent = coach.paused ? '▶️ 继续' : '⏸ 暂停';
+  if (!coach.paused) getAudioCtx();
+}
+
+function toggleCoachVoice() {
+  coachVoiceEnabled = !coachVoiceEnabled;
+  document.getElementById('coachVoiceBtn').textContent = coachVoiceEnabled ? '🔊 语音:开' : '🔇 语音:关';
+  if (!coachVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function skipCoachPhase() {
+  if (!coach.active) return;
+  if (coach.phase === 'hold' || coach.phase === 'relax') {
+    // 直接跳到本组结束或休息
+    coach.repIdx = EXERCISES[coach.exId].coach.reps;
+    coach.phase = 'relax';
+  }
+  advanceCoachPhase();
+}
+
+function stopCoach(finished = false) {
+  clearInterval(coach.timer);
+  coach.active = false;
+  releaseWakeLock();
+  if (!finished && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   document.getElementById('timerBar').classList.remove('show');
 }
 
-function updateTimerDisplay() {
-  const m = String(Math.floor(Math.max(0, timerRemain) / 60)).padStart(2, '0');
-  const s = String(Math.max(0, timerRemain) % 60).padStart(2, '0');
-  document.getElementById('timerTime').textContent = `${m}:${s}`;
-}
+// ================== 办公久坐强提醒（闹钟铃声 + 手机震动 + 语音 + 通知） ==================
+let sitInterval = null, sitEndTime = 0, sitMinutes = 40, alarmLoop = null;
 
-// ================== 办公 40 分钟久坐提醒 ==================
-let sitInterval = null, sitRemain = 0;
 function toggleSitReminder() {
-  const btn = document.getElementById('sitRemindBtn');
-  const txt = document.getElementById('sitRemindTxt');
+  getAudioCtx();
   if (sitInterval) {
-    clearInterval(sitInterval); sitInterval = null;
-    btn.classList.remove('active'); txt.textContent = '久坐提醒';
+    openModal(`
+      <div style="text-align:center;">
+        <div style="font-size:36px; margin-bottom:6px;">⏰</div>
+        <h3 style="margin:0 0 8px;">久坐提醒正在运行中</h3>
+        <p style="font-size:13px; color:var(--muted);">当前设定每 <strong>${sitMinutes} 分钟</strong> 铃声+震动提醒一次。</p>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn btn-amber" style="flex:1;" onclick="testSitAlarm()">🔔 测试铃声/震动</button>
+          <button class="btn btn-danger" style="flex:1;" onclick="stopSitReminder(); closeModal();">关闭提醒</button>
+        </div>
+        <button class="btn btn-lg" style="margin-top:8px;" onclick="closeModal()">继续计时</button>
+      </div>
+    `);
     return;
   }
-  sitRemain = 40 * 60;
+
+  openModal(`
+    <div>
+      <h3 style="margin:0 0 8px;">⏰ 开启办公久坐强提醒</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">到点将触发<strong>连续闹钟铃声 + 手机震动 + 中文语音播报</strong>，提醒你起身做 5 次靠墙收下巴。</p>
+      <div style="font-size:12.5px; font-weight:600; margin-bottom:6px;">选择提醒间隔：</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;">
+        <button class="btn" onclick="startSitReminder(30)">30 分钟</button>
+        <button class="btn btn-primary" onclick="startSitReminder(40)">40 分钟(推荐)</button>
+        <button class="btn" onclick="startSitReminder(45)">45 分钟</button>
+      </div>
+      <button class="btn btn-amber btn-lg" style="margin-bottom:10px;" onclick="testSitAlarm()">🔔 先试听闹钟铃声 & 测试手机震动</button>
+      <p style="font-size:11.5px; color:var(--muted); margin:0; line-height:1.5;">
+        💡 <strong>手机提示：</strong>开启前请关闭手机静音开关；因手机系统省电策略，建议办公时保持本页面在前台打开（iPhone 浏览器不支持网页震动，将以响亮铃声+语音提醒为主）。
+      </p>
+    </div>
+  `);
+}
+
+function testSitAlarm() {
+  getAudioCtx();
+  playBeat('alarm');
+  vibratePhone([400, 180, 400, 180, 600]);
+  speakText('久坐提醒测试，铃声与震动正常！');
+}
+
+function startSitReminder(mins) {
+  getAudioCtx();
+  requestWakeLock();
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+  sitMinutes = mins;
+  sitEndTime = Date.now() + mins * 60 * 1000;
+  closeModal();
+
+  const btn = document.getElementById('sitRemindBtn');
+  const txt = document.getElementById('sitRemindTxt');
   btn.classList.add('active');
+
   const tick = () => {
-    const m = Math.floor(sitRemain / 60), s = String(sitRemain % 60).padStart(2, '0');
+    const remainSec = Math.max(0, Math.ceil((sitEndTime - Date.now()) / 1000));
+    const m = Math.floor(remainSec / 60), s = String(remainSec % 60).padStart(2, '0');
     txt.textContent = `${m}:${s}`;
+    if (remainSec <= 0) {
+      triggerSitAlarm();
+    }
   };
   tick();
-  sitInterval = setInterval(() => {
-    sitRemain--;
-    tick();
-    if (sitRemain <= 0) {
-      playDing(2);
-      sitRemain = 40 * 60;
-      openModal(`
-        <div style="text-align:center;">
-          <div style="font-size:40px; margin-bottom:6px;">🌿</div>
-          <h3 style="margin:0 0 8px;">已经坐满 40 分钟啦！</h3>
-          <p style="font-size:13.5px; color:var(--muted);">快起身走动 2 分钟、喝口水，顺手做 <strong>5 次靠墙收下巴 + 扩胸</strong>，给 C4-C7 和 L5-S1 放个假！</p>
-          <button class="btn btn-primary btn-lg" style="margin-top:10px;" onclick="closeModal()">好的，我立刻起身</button>
-        </div>
-      `);
+  clearInterval(sitInterval);
+  sitInterval = setInterval(tick, 1000);
+}
+
+function triggerSitAlarm() {
+  clearInterval(sitInterval);
+  sitInterval = null;
+
+  // 连续循环响铃 + 震动，直到用户点击确认关闭
+  const ring = () => {
+    playBeat('alarm');
+    vibratePhone([500, 200, 500, 200, 700]);
+  };
+  ring();
+  clearInterval(alarmLoop);
+  alarmLoop = setInterval(ring, 2200);
+  speakText(`已经坐满${sitMinutes}分钟啦！快起身走动两分钟，做5次靠墙收下巴吧！`);
+
+  try {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('🌿 脊柱卫士 · 久坐提醒', {
+        body: `已坐满 ${sitMinutes} 分钟！快起身走动 2 分钟，做 5 次靠墙收下巴。`,
+        icon: './assets/icon.svg',
+        vibrate: [500, 200, 500]
+      });
     }
-  }, 1000);
+  } catch (e) {}
+
+  openModal(`
+    <div style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:6px;">🔔</div>
+      <h3 style="margin:0 0 8px; color:var(--primary-dark);">已经坐满 ${sitMinutes} 分钟啦！</h3>
+      <p style="font-size:13.5px; color:var(--text);">快起身走动 2 分钟、喝口水，顺手做 <strong>5 次靠墙收下巴 + 扩胸</strong>，给 C4-C7 和 L5-S1 放个假！</p>
+      <button class="btn btn-primary btn-lg" style="margin-top:12px;" onclick="ackSitAlarm(true)">我已起身，继续下一轮 ${sitMinutes} 分钟</button>
+      <button class="btn btn-lg" style="margin-top:8px;" onclick="ackSitAlarm(false)">关闭铃声并停止提醒</button>
+    </div>
+  `);
+}
+
+function ackSitAlarm(restart) {
+  clearInterval(alarmLoop); alarmLoop = null;
+  vibratePhone(0);
+  closeModal();
+  if (restart) startSitReminder(sitMinutes);
+  else stopSitReminder();
+}
+
+function stopSitReminder() {
+  clearInterval(sitInterval); sitInterval = null;
+  clearInterval(alarmLoop); alarmLoop = null;
+  vibratePhone(0);
+  releaseWakeLock();
+  document.getElementById('sitRemindBtn').classList.remove('active');
+  document.getElementById('sitRemindTxt').textContent = '久坐提醒';
 }
 
 // ================== 渲染全方案 Tab ==================
