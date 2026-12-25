@@ -226,16 +226,41 @@ function playBeat(kind) {
 }
 
 let coachVoiceEnabled = true;
-function speakText(text) {
-  if (!coachVoiceEnabled) return;
+let activeUtterance = null;
+let speakTimerId = null;
+
+function speakText(text, interrupt = false) {
+  if (!coachVoiceEnabled || !text) return;
   try {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    if (!('speechSynthesis' in window)) return;
+    clearTimeout(speakTimerId);
+    const synth = window.speechSynthesis;
+
+    const doSpeak = () => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-CN';
-      u.rate = 1.05;
+      u.rate = 0.96;
       u.volume = 1.0;
-      window.speechSynthesis.speak(u);
+      // 显式选用中文语音包，避免中英切换卡顿
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      const zhVoice = voices.find(v => /zh|cmn/i.test(v.lang) && v.localService) || voices.find(v => /zh|cmn/i.test(v.lang));
+      if (zhVoice) u.voice = zhVoice;
+      // 全局强引用，防止 Chrome/手机浏览器在朗读中途垃圾回收截断句子
+      activeUtterance = u;
+      u.onend = () => { if (activeUtterance === u) activeUtterance = null; };
+      u.onerror = () => { if (activeUtterance === u) activeUtterance = null; };
+      synth.speak(u);
+    };
+
+    if (interrupt && (synth.speaking || synth.pending)) {
+      synth.cancel();
+      // 延迟 80ms 再播，彻底规避 Chrome/移动端 cancel() 吞掉紧跟其后的 speak()
+      speakTimerId = setTimeout(doSpeak, 80);
+    } else if (synth.speaking || synth.pending) {
+      synth.cancel();
+      speakTimerId = setTimeout(doSpeak, 80);
+    } else {
+      doSpeak();
     }
   } catch (e) {}
 }
@@ -564,16 +589,18 @@ function coachTick() {
 
   coach.remain--;
   if (coach.remain > 0) {
-    // 只有长倒计时（10秒准备、>=10秒拉伸保持、组间休息）的最后3秒才用语音读秒，绝不打断短动作口令！
+    // 语音通道专心报动作，最后3-2-1只用清脆音效提示，绝不和动作语音打架吞字！
     if (coach.phase === 'prep' && coach.remain <= 3) {
-      playBeat('tick'); speakText(String(coach.remain));
+      playBeat('tick');
     } else if (coach.phase === 'hold') {
       playBeat('tick');
-      if (coach.total >= 10 && coach.remain <= 3) speakText(String(coach.remain));
-    } else if (coach.phase === 'rest' && coach.remain <= 5) {
-      playBeat('tick');
-      if (coach.remain === 5) speakText(`还有5秒，准备${getSetLabel(ex, coach.setIdx + 1)}`);
-      else if (coach.remain <= 3) speakText(String(coach.remain));
+    } else if (coach.phase === 'rest') {
+      if (coach.remain === 5) {
+        playBeat('tick');
+        speakText(`还有5秒，准备${getSetLabel(ex, coach.setIdx + 1)}`);
+      } else if (coach.remain <= 3) {
+        playBeat('tick');
+      }
     }
     updateCoachUI();
     return;

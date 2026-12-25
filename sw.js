@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spine-guard-v10';
+const CACHE_NAME = 'spine-guard-v11';
 const ASSETS = [
   './',
   './index.html',
