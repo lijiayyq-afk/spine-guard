@@ -13,7 +13,7 @@ const EXERCISES = {
   },
   1: {
     id: 1, name: '侧卧胸椎翻书 (Open Book)', target: '胸椎灵活性 · 胸前筋膜放松',
-    sets: 2, reps: '每侧 8 次', restSec: 20,
+    sets: 2, setLabels: ['左侧 8 次', '右侧 8 次'], reps: '左侧 8 次 + 右侧 8 次', restSec: 20,
     coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '吐气翻书打开', relaxCue: '吸气缓慢合上' },
     videos: [
       { label: '凯圣王详细讲解', url: 'https://www.bilibili.com/video/BV1k4YXznErX/' },
@@ -37,8 +37,12 @@ const EXERCISES = {
   },
   3: {
     id: 3, name: 'YWTL 肩胛稳定训练', target: '中下斜方肌 · 菱形肌 · 肩袖肌群',
-    sets: 2, reps: '每组 8 次（顶峰停 3 秒）', restSec: 35,
-    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '沉肩夹背保持', relaxCue: '缓慢放下' },
+    sets: 2, reps: '每组 Y-T-W-L 循环 3 轮（共 12 次，顶峰停 3 秒）', restSec: 35,
+    coach: {
+      reps: 12, holdSec: 3, relaxSec: 2,
+      cueList: ['Y字，沉肩上举保持', 'T字，两侧夹紧肩胛', 'W字，手肘向后夹背', 'L字，肩关节外旋保持'],
+      holdCue: '沉肩夹背保持', relaxCue: '缓慢放下'
+    },
     phaseNote1: '🌱 第1-2周：全程【徒手】且俯卧胸口绝不离地！若做 Y 字时脖子发紧，先只练 T 和 W。',
     phaseNote2: '💪 第3-4周进阶：可手握【1kg哑铃】做站姿微俯身或俯卧 YWTL（仍保持不抬头不抬胸）。',
     videos: [
@@ -46,12 +50,16 @@ const EXERCISES = {
     ],
     rightFeel: '两块肩胛骨中间（穿内衣后扣带附近）明显酸热，肩膀向后下方打开。',
     wrongFeel: '俯卧时抬头挺胸（挤压 C4-C7 和腰椎），或脖子两侧连着肩顶（上斜方肌）发紧。',
-    tip: '俯卧时额头始终贴在折叠毛巾上、胸口不要离地、只抬手臂夹背！或改用站姿微俯身看斜下方地面。'
+    tip: '俯卧时额头始终贴在折叠毛巾上、胸口不要离地、只抬手臂夹背！若直接跟欧阳春晓视频练，可不用开语音计时。'
   },
   4: {
     id: 4, name: '死虫式 (Dead Bug)', target: '腹横肌（360° 天然护腰带，护 L5-S1）',
-    sets: 3, reps: '每侧交替 8 次', restSec: 35,
-    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '呼气缓慢伸展', relaxCue: '吸气收回' },
+    sets: 3, reps: '左右交替 12 次（每侧 6 次）', restSec: 35,
+    coach: {
+      reps: 12, holdSec: 3, relaxSec: 2,
+      cueList: ['左腿右手，呼气伸展', '右腿左手，呼气伸展'],
+      holdCue: '呼气缓慢伸展', relaxCue: '吸气收回'
+    },
     videos: [
       { label: '首桐康复小周保姆级', url: 'https://www.bilibili.com/video/BV1rS411P75A/' },
       { label: '李款医生铂金版', url: 'https://www.bilibili.com/video/BV1zYL8zTEcV/' }
@@ -62,8 +70,12 @@ const EXERCISES = {
   },
   5: {
     id: 5, name: '鸟狗式 (Bird Dog)', target: '多裂肌（锁稳腰椎节段）',
-    sets: 2, reps: '每侧 8 次（顶峰停 3 秒）', restSec: 30,
-    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '对侧伸展保持', relaxCue: '缓慢收回换边' },
+    sets: 2, reps: '左右交替 12 次（每侧 6 次，顶峰停 3 秒）', restSec: 30,
+    coach: {
+      reps: 12, holdSec: 3, relaxSec: 3,
+      cueList: ['左手右腿，远端伸展保持', '右手左腿，远端伸展保持'],
+      holdCue: '对侧伸展保持', relaxCue: '缓慢收回换边'
+    },
     videos: [
       { label: '李款医生详解', url: 'https://www.bilibili.com/video/BV1bKKVzEEHP/' },
       { label: '2分钟精简版', url: 'https://www.bilibili.com/video/BV1dAZqYUEFX/' }
@@ -74,7 +86,7 @@ const EXERCISES = {
   },
   6: {
     id: 6, name: '1kg 哑铃单臂扶椅划船', target: '中下背 · 背阔肌（扶椅护腰）',
-    sets: 3, reps: '每侧 12 次', restSec: 30,
+    sets: 4, setLabels: ['左手第1组', '右手第1组', '左手第2组', '右手第2组'], reps: '左右手各 2 组 × 12 次', restSec: 20,
     coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手肘后拉夹背', relaxCue: '缓慢下放' },
     videos: [
       { label: '拿铁孙同学教学', url: 'https://www.bilibili.com/video/BV1M1421t7ez/' }
@@ -85,7 +97,7 @@ const EXERCISES = {
   },
   7: {
     id: 7, name: '1kg 哑铃护脊手臂组合', target: '肱二头肌（锤式弯举）+ 肱三头肌（扶椅臂屈伸）',
-    sets: 3, reps: '各 12 次', restSec: 30,
+    sets: 6, setLabels: ['弯举1', '左臂屈伸1', '右臂屈伸1', '弯举2', '左臂屈伸2', '右臂屈伸2'], reps: '2 轮完整循环 × 12 次', restSec: 20,
     coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手臂发力收缩', relaxCue: '控制还原' },
     videos: [
       { label: '锤式弯举教学', url: 'https://www.bilibili.com/video/BV1snhrebEzr/' },
@@ -97,8 +109,8 @@ const EXERCISES = {
   },
   8: {
     id: 8, name: '不腰酸版臀桥 (Glute Bridge)', target: '臀大肌 · 臀中肌（替 L5-S1 分担承重）',
-    sets: 3, reps: '12 次（顶峰夹臀 2 秒）', restSec: 30,
-    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '顶起夹紧臀部', relaxCue: '逐节缓慢下放' },
+    sets: 3, reps: '12 次（顶峰夹臀 2 秒，下放 3 秒）', restSec: 30,
+    coach: { reps: 12, holdSec: 2, relaxSec: 3, holdCue: '顶起夹紧臀部', relaxCue: '逐节缓慢下放' },
     videos: [
       { label: '婷子超详细防腰酸', url: 'https://www.bilibili.com/video/BV17m4y1r7mW/' },
       { label: '詹sir腰突深度剖析', url: 'https://www.bilibili.com/video/BV1oqRNYsEZB/' }
@@ -303,7 +315,8 @@ function renderToday() {
 
       const dotsHtml = Array.from({ length: ex.sets }, (_, sIdx) => {
         const isDone = doneArr.includes(sIdx);
-        return `<button class="set-dot ${isDone ? 'done' : ''}" onclick="toggleSet(${id}, ${sIdx})">${isDone ? '✓ ' : ''}第${sIdx + 1}组</button>`;
+        const lbl = (ex.setLabels && ex.setLabels[sIdx]) ? ex.setLabels[sIdx] : `第${sIdx + 1}组`;
+        return `<button class="set-dot ${isDone ? 'done' : ''}" onclick="toggleSet(${id}, ${sIdx})">${isDone ? '✓ ' : ''}${lbl}</button>`;
       }).join('');
 
       const videoBtns = ex.videos.map(v => `<a class="btn" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join('');
@@ -508,6 +521,17 @@ let coach = {
   remain: 0, total: 5
 };
 
+function getSetLabel(ex, sIdx) {
+  return (ex.setLabels && ex.setLabels[sIdx]) ? ex.setLabels[sIdx] : `第${sIdx + 1}组`;
+}
+
+function getRepCue(cfg, repIdx) {
+  if (cfg.cueList && cfg.cueList.length) {
+    return cfg.cueList[(repIdx - 1) % cfg.cueList.length];
+  }
+  return cfg.holdCue;
+}
+
 function startAutoCoach(exId) {
   getAudioCtx();
   requestWakeLock();
@@ -527,7 +551,7 @@ function startAutoCoach(exId) {
   };
   document.getElementById('timerBar').classList.add('show');
   document.getElementById('coachPauseBtn').textContent = '⏸ 暂停';
-  speakText(`准备开始，${ex.name.split(' ')[0]}，第${startSet + 1}组`);
+  speakText(`准备开始，${ex.name.split(' ')[0]}，${getSetLabel(ex, startSet)}`);
   playBeat('tick');
   updateCoachUI();
 
@@ -537,7 +561,6 @@ function startAutoCoach(exId) {
 function coachTick() {
   if (!coach.active || coach.paused) return;
   const ex = EXERCISES[coach.exId];
-  const cfg = ex.coach;
 
   coach.remain--;
   if (coach.remain > 0) {
@@ -548,7 +571,7 @@ function coachTick() {
       else playBeat('tick');
     } else if (coach.phase === 'rest' && coach.remain <= 5) {
       playBeat('tick');
-      if (coach.remain === 5) speakText(`还有5秒，准备第${coach.setIdx + 2}组`);
+      if (coach.remain === 5) speakText(`还有5秒，准备${getSetLabel(ex, coach.setIdx + 1)}`);
       else if (coach.remain <= 3) speakText(String(coach.remain));
     }
     updateCoachUI();
@@ -567,7 +590,7 @@ function advanceCoachPhase() {
     coach.phase = 'hold'; coach.repIdx = 1;
     coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
     playBeat('hold');
-    speakText(`第1次，${cfg.holdCue}`);
+    speakText(`第1次，${getRepCue(cfg, 1)}`);
   } else if (coach.phase === 'hold') {
     coach.phase = 'relax';
     coach.remain = cfg.relaxSec; coach.total = cfg.relaxSec;
@@ -579,7 +602,7 @@ function advanceCoachPhase() {
       coach.phase = 'hold';
       coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
       playBeat('hold');
-      speakText(`第${coach.repIdx}次，${cfg.holdCue}`);
+      speakText(`第${coach.repIdx}次，${getRepCue(cfg, coach.repIdx)}`);
     } else {
       // 本组全部完成，自动勾选该组圆点！
       markSetDoneAuto(coach.exId, coach.setIdx);
@@ -589,7 +612,8 @@ function advanceCoachPhase() {
       if (coach.setIdx + 1 < ex.sets) {
         coach.phase = 'rest';
         coach.remain = ex.restSec; coach.total = ex.restSec;
-        speakText(`第${coach.setIdx + 1}组完成！休息${ex.restSec}秒，放松一下肩颈`);
+        const nextLbl = getSetLabel(ex, coach.setIdx + 1);
+        speakText(`${getSetLabel(ex, coach.setIdx)}完成！休息${ex.restSec}秒，下一组${nextLbl}`);
       } else {
         speakText(`太棒了！${ex.name.split(' ')[0]}全部完成！`);
         stopCoach(true);
@@ -602,7 +626,7 @@ function advanceCoachPhase() {
     coach.phase = 'hold';
     coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
     playBeat('hold');
-    speakText(`第${coach.setIdx + 1}组，第1次，${cfg.holdCue}`);
+    speakText(`${getSetLabel(ex, coach.setIdx)}，第1次，${getRepCue(cfg, 1)}`);
   }
   updateCoachUI();
 }
@@ -628,9 +652,10 @@ function updateCoachUI() {
   const timeEl = document.getElementById('timerTime');
   const prog = document.getElementById('coachProgress');
 
+  const currentCue = getRepCue(cfg, coach.repIdx);
   const phaseMap = {
     prep:  { text: '⏳ 准备摆好姿势', cls: 'coach-phase' },
-    hold:  { text: `🔥 ${cfg.holdCue}`, cls: 'coach-phase' },
+    hold:  { text: `🔥 ${currentCue}`, cls: 'coach-phase' },
     relax: { text: `🌿 ${cfg.relaxCue}`, cls: 'coach-phase relax' },
     rest:  { text: '☕ 组间休息', cls: 'coach-phase rest' }
   };
@@ -638,8 +663,8 @@ function updateCoachUI() {
   badge.textContent = info.text;
   badge.className = info.cls;
   stepTxt.textContent = coach.phase === 'rest'
-    ? `已完成第${coach.setIdx + 1}/${ex.sets}组`
-    : `第${coach.setIdx + 1}/${ex.sets}组 · 第${coach.repIdx}/${cfg.reps}次`;
+    ? `已完成 ${getSetLabel(ex, coach.setIdx)}`
+    : `${getSetLabel(ex, coach.setIdx)} · 第${coach.repIdx}/${cfg.reps}次`;
   title.textContent = ex.name;
   timeEl.textContent = String(Math.max(0, coach.remain)).padStart(2, '0') + 's';
   const pct = coach.total > 0 ? ((coach.total - coach.remain) / coach.total) * 100 : 0;
