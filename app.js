@@ -3,7 +3,7 @@ const EXERCISES = {
   9: {
     id: 9, name: '门框开胸拉伸 (Doorway Stretch)', target: '胸大肌 · 胸小肌（松解“前紧后弱”，防止肩膀被往前拽）',
     sets: 2, reps: '保持 30 秒 × 2 组（自然深呼吸）', restSec: 15,
-    coach: { reps: 1, holdSec: 30, relaxSec: 3, holdCue: '身体缓慢前倾，温和拉开胸口', relaxCue: '缓慢收回放松' },
+    coach: { reps: 1, holdSec: 30, relaxSec: 5, holdCue: '前倾开胸，保持30秒', relaxCue: '缓慢收回放松' },
     videos: [
       { label: 'B站门框开胸拉伸合集', url: 'https://search.bilibili.com/all?keyword=%E9%97%A8%E6%A1%86%E6%8B%89%E4%BC%B8%E8%83%B8%E5%A4%A7%E8%82%8C%E8%83%B8%E5%B0%8F%E8%82%8C%E5%9C%86%E8%82%A9' }
     ],
@@ -13,8 +13,8 @@ const EXERCISES = {
   },
   1: {
     id: 1, name: '侧卧胸椎翻书 (Open Book)', target: '胸椎灵活性 · 胸前筋膜放松',
-    sets: 2, setLabels: ['左侧 8 次', '右侧 8 次'], reps: '左侧 8 次 + 右侧 8 次', restSec: 20,
-    coach: { reps: 8, holdSec: 3, relaxSec: 2, holdCue: '吐气翻书打开', relaxCue: '吸气缓慢合上' },
+    sets: 2, setLabels: ['左侧 8 次', '右侧 8 次'], reps: '左侧 8 次 + 右侧 8 次（打开4秒+收回3秒）', restSec: 20,
+    coach: { reps: 8, holdSec: 4, relaxSec: 3, holdCue: '吐气打开', relaxCue: '吸气收回' },
     videos: [
       { label: '凯圣王详细讲解', url: 'https://www.bilibili.com/video/BV1k4YXznErX/' },
       { label: '46秒精简版', url: 'https://www.bilibili.com/video/BV1aM4y1378Y/' }
@@ -25,8 +25,8 @@ const EXERCISES = {
   },
   2: {
     id: 2, name: '仰卧/靠墙收下巴 (Chin Tuck)', target: '颈深屈肌（保护 C4-C7，恢复曲度）',
-    sets: 2, reps: '保持 5 秒 × 10 次（纯徒手·轻柔发力）', restSec: 30,
-    coach: { reps: 10, holdSec: 5, relaxSec: 3, holdCue: '轻柔水平收下巴', relaxCue: '轻柔放松' },
+    sets: 2, reps: '保持 5 秒 + 放松 3 秒 × 10 次（纯徒手）', restSec: 30,
+    coach: { reps: 10, holdSec: 5, relaxSec: 3, holdCue: '轻柔收下巴', relaxCue: '放松' },
     videos: [
       { label: '靠墙收下巴·精炼示范', url: 'https://www.bilibili.com/video/BV1gZJ7zKE8r/' },
       { label: '深层颈屈肌训练详解', url: 'https://www.bilibili.com/video/BV1HTP4zMEJL/' }
@@ -37,11 +37,11 @@ const EXERCISES = {
   },
   3: {
     id: 3, name: 'YWTL 肩胛稳定训练', target: '中下斜方肌 · 菱形肌 · 肩袖肌群',
-    sets: 2, reps: '每组 Y-T-W-L 循环 3 轮（共 12 次，顶峰停 3 秒）', restSec: 35,
+    sets: 2, reps: '每组 Y-T-W-L 循环 3 轮（保持5秒+放下3秒）', restSec: 35,
     coach: {
-      reps: 12, holdSec: 3, relaxSec: 2,
-      cueList: ['Y字，沉肩上举保持', 'T字，两侧夹紧肩胛', 'W字，手肘向后夹背', 'L字，肩关节外旋保持'],
-      holdCue: '沉肩夹背保持', relaxCue: '缓慢放下'
+      reps: 12, holdSec: 5, relaxSec: 3,
+      cueList: ['Y字，保持', 'T字，保持', 'W字，保持', 'L字，保持'],
+      holdCue: '沉肩夹背', relaxCue: '放下'
     },
     phaseNote1: '🌱 第1-2周：全程【徒手】且俯卧胸口绝不离地！若做 Y 字时脖子发紧，先只练 T 和 W。',
     phaseNote2: '💪 第3-4周进阶：可手握【1kg哑铃】做站姿微俯身或俯卧 YWTL（仍保持不抬头不抬胸）。',
@@ -54,11 +54,11 @@ const EXERCISES = {
   },
   4: {
     id: 4, name: '死虫式 (Dead Bug)', target: '腹横肌（360° 天然护腰带，护 L5-S1）',
-    sets: 3, reps: '左右交替 12 次（每侧 6 次）', restSec: 35,
+    sets: 3, reps: '左右交替 12 次（伸展4秒+收回3秒）', restSec: 35,
     coach: {
-      reps: 12, holdSec: 3, relaxSec: 2,
-      cueList: ['左腿右手，呼气伸展', '右腿左手，呼气伸展'],
-      holdCue: '呼气缓慢伸展', relaxCue: '吸气收回'
+      reps: 12, holdSec: 4, relaxSec: 3,
+      cueList: ['左腿右手', '右腿左手'],
+      holdCue: '呼气伸展', relaxCue: '收回'
     },
     videos: [
       { label: '首桐康复小周保姆级', url: 'https://www.bilibili.com/video/BV1rS411P75A/' },
@@ -70,11 +70,11 @@ const EXERCISES = {
   },
   5: {
     id: 5, name: '鸟狗式 (Bird Dog)', target: '多裂肌（锁稳腰椎节段）',
-    sets: 2, reps: '左右交替 12 次（每侧 6 次，顶峰停 3 秒）', restSec: 30,
+    sets: 2, reps: '左右交替 12 次（伸展保持5秒+换边3秒）', restSec: 30,
     coach: {
-      reps: 12, holdSec: 3, relaxSec: 3,
-      cueList: ['左手右腿，远端伸展保持', '右手左腿，远端伸展保持'],
-      holdCue: '对侧伸展保持', relaxCue: '缓慢收回换边'
+      reps: 12, holdSec: 5, relaxSec: 3,
+      cueList: ['左手右腿', '右手左腿'],
+      holdCue: '对侧伸展', relaxCue: '换边'
     },
     videos: [
       { label: '李款医生详解', url: 'https://www.bilibili.com/video/BV1bKKVzEEHP/' },
@@ -86,8 +86,8 @@ const EXERCISES = {
   },
   6: {
     id: 6, name: '1kg 哑铃单臂扶椅划船', target: '中下背 · 背阔肌（扶椅护腰）',
-    sets: 4, setLabels: ['左手第1组', '右手第1组', '左手第2组', '右手第2组'], reps: '左右手各 2 组 × 12 次', restSec: 20,
-    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手肘后拉夹背', relaxCue: '缓慢下放' },
+    sets: 4, setLabels: ['左手第1组', '右手第1组', '左手第2组', '右手第2组'], reps: '左右手各 2 组 × 12 次（拉起3秒+下放3秒）', restSec: 20,
+    coach: { reps: 12, holdSec: 3, relaxSec: 3, holdCue: '拉起夹背', relaxCue: '缓慢下放' },
     videos: [
       { label: '拿铁孙同学教学', url: 'https://www.bilibili.com/video/BV1M1421t7ez/' }
     ],
@@ -97,8 +97,8 @@ const EXERCISES = {
   },
   7: {
     id: 7, name: '1kg 哑铃护脊手臂组合', target: '肱二头肌（锤式弯举）+ 肱三头肌（扶椅臂屈伸）',
-    sets: 6, setLabels: ['弯举1', '左臂屈伸1', '右臂屈伸1', '弯举2', '左臂屈伸2', '右臂屈伸2'], reps: '2 轮完整循环 × 12 次', restSec: 20,
-    coach: { reps: 12, holdSec: 2, relaxSec: 2, holdCue: '手臂发力收缩', relaxCue: '控制还原' },
+    sets: 6, setLabels: ['弯举1', '左臂屈伸1', '右臂屈伸1', '弯举2', '左臂屈伸2', '右臂屈伸2'], reps: '2 轮完整循环 × 12 次（举起3秒+下放3秒）', restSec: 20,
+    coach: { reps: 12, holdSec: 3, relaxSec: 3, holdCue: '举起收缩', relaxCue: '缓慢下放' },
     videos: [
       { label: '锤式弯举教学', url: 'https://www.bilibili.com/video/BV1snhrebEzr/' },
       { label: '俯身臂屈伸/拜拜肉', url: 'https://www.bilibili.com/video/BV1vr4y1a7Wd/' }
@@ -109,8 +109,8 @@ const EXERCISES = {
   },
   8: {
     id: 8, name: '不腰酸版臀桥 (Glute Bridge)', target: '臀大肌 · 臀中肌（替 L5-S1 分担承重）',
-    sets: 3, reps: '12 次（顶峰夹臀 2 秒，下放 3 秒）', restSec: 30,
-    coach: { reps: 12, holdSec: 2, relaxSec: 3, holdCue: '顶起夹紧臀部', relaxCue: '逐节缓慢下放' },
+    sets: 3, reps: '12 次（顶起夹臀 4 秒 + 逐节下放 3 秒）', restSec: 30,
+    coach: { reps: 12, holdSec: 4, relaxSec: 3, holdCue: '顶起夹臀', relaxCue: '逐节下放' },
     videos: [
       { label: '婷子超详细防腰酸', url: 'https://www.bilibili.com/video/BV17m4y1r7mW/' },
       { label: '詹sir腰突深度剖析', url: 'https://www.bilibili.com/video/BV1oqRNYsEZB/' }
@@ -564,11 +564,12 @@ function coachTick() {
 
   coach.remain--;
   if (coach.remain > 0) {
-    // 读秒与柔和节拍音
-    if (coach.phase === 'prep' && coach.remain <= 3) { playBeat('tick'); speakText(String(coach.remain)); }
-    else if (coach.phase === 'hold') {
-      if (coach.remain <= 3) { playBeat('tick'); speakText(String(coach.remain)); }
-      else playBeat('tick');
+    // 只有长倒计时（10秒准备、>=10秒拉伸保持、组间休息）的最后3秒才用语音读秒，绝不打断短动作口令！
+    if (coach.phase === 'prep' && coach.remain <= 3) {
+      playBeat('tick'); speakText(String(coach.remain));
+    } else if (coach.phase === 'hold') {
+      playBeat('tick');
+      if (coach.total >= 10 && coach.remain <= 3) speakText(String(coach.remain));
     } else if (coach.phase === 'rest' && coach.remain <= 5) {
       playBeat('tick');
       if (coach.remain === 5) speakText(`还有5秒，准备${getSetLabel(ex, coach.setIdx + 1)}`);
@@ -590,7 +591,7 @@ function advanceCoachPhase() {
     coach.phase = 'hold'; coach.repIdx = 1;
     coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
     playBeat('hold');
-    speakText(`第1次，${getRepCue(cfg, 1)}`);
+    speakText(getRepCue(cfg, 1));
   } else if (coach.phase === 'hold') {
     coach.phase = 'relax';
     coach.remain = cfg.relaxSec; coach.total = cfg.relaxSec;
@@ -602,7 +603,8 @@ function advanceCoachPhase() {
       coach.phase = 'hold';
       coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
       playBeat('hold');
-      speakText(`第${coach.repIdx}次，${getRepCue(cfg, coach.repIdx)}`);
+      // 短促清脆直报动作/字母，绝不啰嗦被掐断
+      speakText(getRepCue(cfg, coach.repIdx));
     } else {
       // 本组全部完成，自动勾选该组圆点！
       markSetDoneAuto(coach.exId, coach.setIdx);
@@ -626,7 +628,7 @@ function advanceCoachPhase() {
     coach.phase = 'hold';
     coach.remain = cfg.holdSec; coach.total = cfg.holdSec;
     playBeat('hold');
-    speakText(`${getSetLabel(ex, coach.setIdx)}，第1次，${getRepCue(cfg, 1)}`);
+    speakText(`${getSetLabel(ex, coach.setIdx)}，${getRepCue(cfg, 1)}`);
   }
   updateCoachUI();
 }
