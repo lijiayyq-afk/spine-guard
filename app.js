@@ -42,9 +42,7 @@ const EXERCISES = {
     phaseNote1: '🌱 第1-2周：全程【徒手】且俯卧胸口绝不离地！若做 Y 字时脖子发紧，先只练 T 和 W。',
     phaseNote2: '💪 第3-4周进阶：可手握【1kg哑铃】做站姿微俯身或俯卧 YWTL（仍保持不抬头不抬胸）。',
     videos: [
-      { label: '你的PT天团·专业讲解', url: 'https://www.bilibili.com/video/BV1oDUABREpn/' },
-      { label: '圆圆天天练·YTWL教学', url: 'https://www.bilibili.com/video/BV1KV411V7tm/' },
-      { label: '欧阳春晓·5分钟跟练版', url: 'https://www.bilibili.com/video/BV1VaR6Y1E3R/' }
+      { label: '欧阳春晓·5分钟YTWL跟练', url: 'https://www.bilibili.com/video/BV1VaR6Y1E3R/' }
     ],
     rightFeel: '两块肩胛骨中间（穿内衣后扣带附近）明显酸热，肩膀向后下方打开。',
     wrongFeel: '俯卧时抬头挺胸（挤压 C4-C7 和腰椎），或脖子两侧连着肩顶（上斜方肌）发紧。',
