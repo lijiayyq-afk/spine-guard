@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f7d65" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="脊柱卫士" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <title>脊柱卫士 · 我的颈腰椎康复打卡舱</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --surface: #ffffff;
+      --surface-soft: #eef4f0;
+      --border: #dfe8e2;
+      --text: #1c2b24;
+      --muted: #5c7267;
+      --primary: #2f7d65;
+      --primary-light: #e3f3ed;
+      --primary-dark: #215d4b;
+      --accent: #e09132;
+      --accent-light: #fef5e7;
+      --danger: #d94646;
+      --danger-light: #fdecec;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(28, 43, 36, 0.05);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    /* 顶部栏 */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(244, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    }
+    .topbar-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .sit-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sit-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 2px 10px rgba(47,125,101,0.28);
+    }
+
+    /* 主容器 */
+    .main {
+      max-width: 900px; margin: 0 auto;
+      padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 600;
+    }
+    .badge-green { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-amber { background: var(--accent-light); color: #9a5b13; }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+
+    /* Hero 今日概览 */
+    .hero {
+      background: linear-gradient(135deg, #2f7d65 0%, #23624f 100%);
+      color: #fff; border: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .hero-date { font-size: 12px; opacity: 0.88; }
+    .hero-theme { font-size: 20px; font-weight: 700; margin: 3px 0 4px; }
+    .hero-desc { font-size: 13px; opacity: 0.92; margin: 0; }
+    .phase-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); padding: 4px 10px;
+      border-radius: 999px; font-size: 12px; margin-top: 10px; cursor: pointer;
+    }
+    .day-switcher {
+      display: flex; gap: 6px; overflow-x: auto; padding-top: 12px; margin-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      scrollbar-width: none;
+    }
+    .day-switcher::-webkit-scrollbar { display: none; }
+    .day-chip {
+      flex: 0 0 auto; padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer; border: none;
+      background: rgba(255,255,255,0.16); color: #fff; transition: all 0.15s;
+    }
+    .day-chip.active { background: #fff; color: var(--primary-dark); }
+
+    /* 动作卡片 */
+    .ex-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow); transition: border-color 0.2s;
+    }
+    .ex-card.completed { border-color: var(--primary); background: #fbfefc; }
+    .ex-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .ex-num {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary-light); color: var(--primary-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .ex-card.completed .ex-num { background: var(--primary); color: #fff; }
+    .ex-name { font-size: 15px; font-weight: 700; }
+    .ex-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ex-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 11px; }
+
+    /* 组数打卡圆点 */
+    .sets-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .set-dot {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--muted);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .set-dot.done { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* 按钮 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+      text-decoration: none; cursor: pointer; transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-amber { background: var(--accent-light); color: #9a5b13; border-color: #f4d29c; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-lg { width: 100%; padding: 13px 16px; font-size: 15px; border-radius: 14px; }
+
+    /* 折叠动作要点 */
+    .ex-tips {
+      display: none; margin-top: 10px; padding: 10px 12px;
+      border-radius: 11px; background: var(--bg); font-size: 13px; color: var(--text);
+    }
+    .ex-tips.open { display: block; }
+    .ex-tips p { margin: 4px 0; }
+
+    /* 悬浮计时器条 */
+    .timer-bar {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 40;
+      width: calc(100% - 28px); max-width: 520px;
+      background: #1c2b24; color: #fff; border-radius: 16px;
+      padding: 11px 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.24);
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .timer-bar.show { display: flex; }
+    .timer-time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #7ae5be; }
+
+    /* 习惯清单 */
+    .habit-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg);
+      margin-bottom: 8px; cursor: pointer; font-size: 13.5px;
+    }
+    .habit-check {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      border: 2px solid var(--primary); display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 12px; font-weight: 700;
+    }
+    .habit-item.checked .habit-check { background: var(--primary); }
+    .habit-item.checked span:last-child { color: var(--muted); text-decoration: line-through; }
+
+    /* 体感与红线 */
+    .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    .mood-btn {
+      padding: 10px 4px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); text-align: center; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .mood-btn .emoji { font-size: 20px; display: block; margin-bottom: 3px; }
+    .mood-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+
+    .redflag-box {
+      background: var(--danger-light); border: 1px solid #f5bcbc;
+      border-radius: 12px; padding: 11px 12px; margin: 12px 0;
+    }
+    .redflag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .rf-chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid #e9a3a3; background: #fff; color: var(--danger); cursor: pointer;
+    }
+    .rf-chip.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* 表单输入 */
+    textarea, input[type="range"] { width: 100%; }
+    textarea {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      font-family: inherit; font-size: 13.5px; background: var(--bg); color: var(--text);
+      resize: vertical; min-height: 68px;
+    }
+    .photo-preview {
+      max-height: 150px; border-radius: 10px; margin-top: 8px; border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* 统计与日历 */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 8px; text-align: center;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-dow { font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 4px; }
+    .cal-day {
+      aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600;
+      background: var(--bg); color: var(--text); cursor: pointer; position: relative;
+      border: 1.5px solid transparent;
+    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.today { border-color: var(--primary); }
+    .cal-day.checked { background: var(--primary); color: #fff; }
+    .cal-day.paused { background: var(--danger-light); color: var(--danger); border-color: #f1a8a8; }
+
+    /* 3D 模型与肌肉图 */
+    .img-zoom { width: 100%; border-radius: 12px; border: 1px solid var(--border); cursor: zoom-in; display: block; }
+    .gl-wrap {
+      position: relative; width: 100%; height: 340px; border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border); background: #eef3f0;
+    }
+    #glCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    #hudSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .m-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+    .m-btn {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .m-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .m-btn.warn.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    /* 底部导航栏 */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 600px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      border: none; background: transparent; padding: 5px 4px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-light); }
+
+    /* 模态框 */
+    .modal-mask {
+      position: fixed; inset: 0; z-index: 60; background: rgba(16, 26, 21, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-box {
+      background: var(--surface); border-radius: 18px; max-width: 440px; width: 100%;
+      padding: 20px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    /* 电脑宽屏优化 */
+    @media (min-width: 768px) {
+      .main { padding: 20px 24px 96px; }
+      .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+      .m-btns { grid-template-columns: repeat(4, 1fr); }
+      .gl-wrap { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="脊柱卫士" />
+        <div>
+          <div class="brand-title">脊柱卫士 · 康复打卡舱</div>
+          <div class="brand-sub">C4-C7 & L5-S1 专属防复发计划</div>
+        </div>
+      </div>
+      <button id="sitRemindBtn" class="sit-btn" onclick="toggleSitReminder()">
+        <span>⏰</span><span id="sitRemindTxt">久坐提醒</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <!-- ================= TAB 1: 今日练 ================= -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="card hero">
+        <div class="hero-top">
+          <div>
+            <div id="todayDateLabel" class="hero-date"></div>
+            <div id="todayThemeTitle" class="hero-theme"></div>
+            <p id="todayThemeDesc" class="hero-desc"></p>
+          </div>
+          <span id="todayStatusBadge" class="badge badge-amber">待打卡</span>
+        </div>
+        <div class="phase-pill" onclick="togglePhase()" title="点击切换当前进阶阶段">
+          <span id="phaseLabel">🌱 第1-2周：神经激活期（YWTL徒手）</span>
+          <span style="opacity:.75">⇄ 切换</span>
+        </div>
+        <!-- 灵活调休切换条 -->
+        <div id="daySwitcher" class="day-switcher"></div>
+      </div>
+
+      <!-- 今日动作清单 -->
+      <div id="todayExerciseList"></div>
+
+      <!-- 桌面端两栏：左护脊习惯，右今日打卡 -->
+      <div class="two-col">
+        <!-- 日常护脊微习惯 -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🌿 今日护脊小习惯</div>
+            <span id="habitCountBadge" class="badge badge-green">0/4</span>
+          </div>
+          <div id="habitList"></div>
+        </div>
+
+        <!-- 今日打卡面板 -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">✅ 今日康复打卡</div>
+            <span class="badge badge-green">3秒记录体感</span>
+          </div>
+
+          <div style="font-size:12.5px; color:var(--muted); font-weight:600;">练完整体感觉如何？</div>
+          <div id="moodGrid" class="mood-grid"></div>
+
+          <div style="margin:12px 0;">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+              <span style="color:var(--muted); font-weight:600;">今日颈腰舒适度打分</span>
+              <strong id="scoreVal" style="color:var(--primary); font-size:15px;">8 / 10 分</strong>
+            </div>
+            <input id="scoreRange" type="range" min="1" max="10" value="8" oninput="document.getElementById('scoreVal').textContent=this.value+' / 10 分'" style="accent-color:var(--primary);" />
+          </div>
+
+          <!-- 安全红线自检 -->
+          <div class="redflag-box">
+            <div style="font-size:12.5px; font-weight:700; color:var(--danger);">🚨 安全红线自检（如有以下症状请点选，严禁硬撑）</div>
+            <div id="redflagList" class="redflag-list"></div>
+          </div>
+
+          <textarea id="noteInput" placeholder="随手记一句（例如：今天YWTL找到肩胛骨发酸的感觉了 / 死虫式腰贴得很稳）"></textarea>
+
+          <div style="margin:10px 0 12px;">
+            <label class="btn" style="display:inline-flex;">
+              📷 附一张体态/打卡照（仅存本地）
+              <input id="photoInput" type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+            </label>
+            <img id="photoPreview" class="photo-preview" alt="体态打卡照预览" />
+          </div>
+
+          <button id="submitCheckinBtn" class="btn btn-primary btn-lg" onclick="submitCheckin()">完成今日打卡 🎉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: 全方案 ================= -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🩺 我的颈腰椎核磁档案</div>
+          <span class="badge badge-green">34岁 · 1kg哑铃</span>
+        </div>
+        <div style="font-size:13px; color:var(--text); space-y:6px;">
+          <p style="margin:4px 0;"><strong>• 颈椎（2026-07-03）：</strong>C4-5、C5-6、C6-7 椎间盘向后突出，生理弯曲变直，椎管局部略狭窄；<span style="color:var(--primary); font-weight:600;">颈髓信号无殊、无骨质增生</span>。</p>
+          <p style="margin:4px 0;"><strong>• 腰椎（2026-07-23）：</strong>L5-S1 椎间盘轻度膨隆，生理弯曲变直；<span style="color:var(--primary); font-weight:600;">椎管无明显狭窄，早期可逆</span>。</p>
+          <p style="margin:8px 0 0; padding:8px 10px; border-radius:10px; background:var(--accent-light); color:#8d5210; font-size:12.5px;">
+            <strong>三大铁律：</strong>① 全程沉肩防耸肩 ② 严禁仰卧起坐/卷腹/直立划船/过度仰头 ③ 宁慢勿快，发力后顶峰停顿 2~3 秒。
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📆 一周循环课表</div>
+          <span class="badge badge-amber">每天 20 分钟</span>
+        </div>
+        <div id="weekOverview" style="font-size:13px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📚 全部 8 个黄金动作库</div>
+          <span class="badge badge-green">含 B 站讲解</span>
+        </div>
+        <div id="allExerciseLibrary"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: 肌肉图 ================= -->
+    <section id="tab-muscle" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎨 高清 3D 立体渲染图（颈背重点）</div>
+          <span class="badge badge-green">点击可放大</span>
+        </div>
+        <img src="./assets/cervical_3d.jpg" alt="颈椎与上背3D立体目标肌肉图" class="img-zoom" onclick="openImgModal(this.src)" />
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🧊 360° 可旋转 3D 全身肌群模型</div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn" onclick="window.Muscle3D && Muscle3D.setView('front')">正</button>
+            <button class="btn" onclick="window.Muscle3D && Muscle3D.setView('back')">背</button>
+            <button class="btn" onclick="window.Muscle3D && Muscle3D.setView('side')">侧</button>
+            <button id="xrayBtn" class="btn btn-primary" onclick="window.Muscle3D && Muscle3D.toggleXray()">透视:开</button>
+          </div>
+        </div>
+        <div class="gl-wrap">
+          <canvas id="glCanvas"></canvas>
+          <svg id="hudSvg"></svg>
+        </div>
+        <div id="muscleBtns" class="m-btns"></div>
+        <div id="muscleInfoBox" style="margin-top:10px; padding:11px 12px; border-radius:12px; background:var(--bg); font-size:13px;"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: 打卡录 ================= -->
+    <section id="tab-log" class="tab-panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statTotal" class="stat-val">0</div>
+          <div class="stat-lbl">累计打卡(天)</div>
+        </div>
+        <div class="stat-box">
+          <div id="statStreak" class="stat-val">0</div>
+          <div class="stat-lbl">当前连胜(天)</div>
+        </div>
+        <div class="stat-box">
+          <div id="statAvgScore" class="stat-val">-</div>
+          <div class="stat-lbl">近7天舒适均分</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div id="calMonthLabel" class="card-title">📅 打卡日历</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn" onclick="changeMonth(-1)">◀</button>
+              <button class="btn" onclick="changeMonth(1)">▶</button>
+            </div>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div id="calDayDetail" style="margin-top:12px; font-size:13px;"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">📈 颈腰舒适度趋势</div>
+              <span class="badge badge-green">近14次打卡</span>
+            </div>
+            <canvas id="trendCanvas" width="400" height="170" style="width:100%; height:170px; display:block;"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">💾 数据备份与手机安装</div>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">你的所有打卡记录与照片均 100% 保存在本机，不上传云端。建议每月导出一次备份。</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="exportBackup()">⬇️ 导出 JSON 备份</button>
+              <label class="btn">
+                ⬆️ 恢复备份文件
+                <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 悬浮计时器 -->
+  <div id="timerBar" class="timer-bar">
+    <div>
+      <div id="timerTitle" style="font-size:12px; opacity:0.85;">保持计时</div>
+      <div id="timerTime" class="timer-time">00:05</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" style="background:rgba(255,255,255,0.16); color:#fff; border:none;" onclick="restartTimer()">重来</button>
+      <button class="btn" style="background:#d94646; color:#fff; border:none;" onclick="stopTimer()">关闭</button>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="today" onclick="switchTab('today')"><span class="ico">🧘‍♀️</span>今日练</button>
+      <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')"><span class="ico">📋</span>全方案</button>
+      <button class="nav-btn" data-tab="muscle" onclick="switchTab('muscle')"><span class="ico">🧊</span>肌肉图</button>
+      <button class="nav-btn" data-tab="log" onclick="switchTab('log')"><span class="ico">📅</span>打卡录</button>
+    </div>
+  </nav>
+
+  <!-- 通用弹窗 -->
+  <div id="modalMask" class="modal-mask" onclick="closeModal()">
+    <div id="modalBox" class="modal-box" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <script src="./muscle3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
