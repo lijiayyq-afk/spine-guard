@@ -1051,7 +1051,7 @@ function closeModal() { document.getElementById('modalMask').classList.remove('s
 renderToday();
 renderPlanTab();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=14').then(reg => {
+  navigator.serviceWorker.register('./sw.js?v=15').then(reg => {
     reg.update();
   }).catch(() => {});
   let swReloaded = false;

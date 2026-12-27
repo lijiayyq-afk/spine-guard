@@ -76,12 +76,50 @@ window.GuideModule = (function () {
     {
       term: '什么叫「夹紧肩胛骨」？',
       metaphor: '想象两块肩胛骨中间（穿内衣后扣带的正中间）夹着一支铅笔，发力时先把肩膀往下沉，再把两块肩胛骨向脊柱中间轻轻靠拢“夹住铅笔”。',
-      check: '练对时，后背正中热乎乎发酸；绝不是靠脖子使劲往上提。'
+      check: '练对时，后背正中热乎乎发酸；绝不是靠脖子使劲往上提。',
+      svg: `<svg viewBox="0 0 320 115" style="width:100%;height:auto;display:block;">
+        <rect x="0" y="0" width="154" height="115" rx="10" fill="#fdecec"/>
+        <rect x="166" y="0" width="154" height="115" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="18" text-anchor="middle" fill="#d94646" font-size="11" font-weight="700">❌ 圆肩前扣（肩胛骨散开）</text>
+        <text x="243" y="18" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 沉肩夹背（中间夹铅笔）</text>
+        <!-- 错误：肩胛骨外移 -->
+        <path d="M40,34 L114,34 L106,94 L48,94 Z" fill="#fff" stroke="#d94646" stroke-width="1.5"/>
+        <line x1="77" y1="34" x2="77" y2="94" stroke="#e2b4b4" stroke-dasharray="3 3" stroke-width="1.5"/>
+        <path d="M48,44 L62,48 L54,78 Z" fill="#fca5a5" stroke="#d94646" stroke-width="1.5"/>
+        <path d="M106,44 L92,48 L100,78 Z" fill="#fca5a5" stroke="#d94646" stroke-width="1.5"/>
+        <path d="M64,60 L54,60 M90,60 L100,60" stroke="#d94646" stroke-width="2"/>
+        <text x="77" y="108" text-anchor="middle" fill="#d94646" font-size="10">两块肩胛骨向两侧滑开，脖子代偿</text>
+        <!-- 正确：肩胛骨向中线靠拢 -->
+        <path d="M206,34 L280,34 L272,94 L214,94 Z" fill="#fff" stroke="#2f7d65" stroke-width="1.5"/>
+        <line x1="243" y1="36" x2="243" y2="88" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M222,48 L238,50 L232,80 Z" fill="#6ee7b7" stroke="#2f7d65" stroke-width="1.5"/>
+        <path d="M264,48 L248,50 L254,80 Z" fill="#6ee7b7" stroke="#2f7d65" stroke-width="1.5"/>
+        <path d="M214,62 L226,62 M272,62 L260,62" stroke="#2f7d65" stroke-width="2"/>
+        <text x="243" y="108" text-anchor="middle" fill="#215d4b" font-size="10">想象中间夹住黄铅笔，后背酸热</text>
+      </svg>`
     },
     {
       term: '什么叫「屈髋不弯腰」（搬东西/做划船必学）？',
       metaphor: '弯腰俯身时，**把后背当成一块笔直的铁板不动**，把屁股像关车门一样**水平往后顶出去**，折叠的是大腿根（腹股沟），而不是弯折后腰！',
-      check: '扶椅划船、洗脸刷牙、捡地上东西全用这招，L5-S1 椎间盘压力直降 70%！'
+      check: '扶椅划船、洗脸刷牙、捡地上东西全用这招，L5-S1 椎间盘压力直降 70%！',
+      svg: `<svg viewBox="0 0 320 120" style="width:100%;height:auto;display:block;">
+        <rect x="0" y="0" width="154" height="120" rx="10" fill="#fdecec"/>
+        <rect x="166" y="0" width="154" height="120" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="18" text-anchor="middle" fill="#d94646" font-size="11" font-weight="700">❌ 直腿弯腰（腰折成弓）</text>
+        <text x="243" y="18" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 屈髋挺背（屁股后推）</text>
+        <!-- 错误：弓腰直腿 -->
+        <line x1="66" y1="104" x2="66" y2="62" stroke="#d94646" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M66,62 Q76,34 108,52" fill="none" stroke="#d94646" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="114" cy="58" r="8" fill="#fff" stroke="#d94646" stroke-width="2"/>
+        <line x1="106" y1="62" x2="106" y2="96" stroke="#d94646" stroke-width="2"/>
+        <text x="77" y="114" text-anchor="middle" fill="#d94646" font-size="10">压力全压在弯曲的 L5-S1 上</text>
+        <!-- 正确：微屈膝+挺直后背 -->
+        <path d="M234,104 L238,82 L222,64" fill="none" stroke="#2f7d65" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="222" y1="64" x2="266" y2="42" stroke="#2f7d65" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="274" cy="38" r="8" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <path d="M214,64 L198,64" stroke="#2f7d65" stroke-width="2"/>
+        <text x="243" y="114" text-anchor="middle" fill="#215d4b" font-size="10">后背如铁板，屁股向后推关门</text>
+      </svg>`
     },
     {
       term: '什么叫「脊柱中立位」（你的腰椎专属要点）？',
@@ -94,6 +132,47 @@ window.GuideModule = (function () {
   const DAILY_GUIDES = [
     {
       id: 'mom_baby', icon: '👶', title: '一拖二宝妈护脊指南（9月男宝 + 4岁大宝）', badge: '152cm 专属保命',
+      svg: `<svg viewBox="0 0 320 132" style="width:100%;height:auto;display:block;margin-bottom:8px;">
+        <rect x="0" y="0" width="154" height="132" rx="10" fill="#fdecec"/>
+        <rect x="166" y="0" width="154" height="132" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="17" text-anchor="middle" fill="#d94646" font-size="11" font-weight="700">❌ 弯腰捞娃 / 单侧顶胯</text>
+        <text x="243" y="17" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 屈膝贴胸抱 / 用腰凳</text>
+        <!-- 错误：弯腰直腿抱地垫上的娃 -->
+        <line x1="44" y1="112" x2="44" y2="70" stroke="#d94646" stroke-width="3.5"/>
+        <path d="M44,70 Q58,42 92,62" fill="none" stroke="#d94646" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="99" cy="66" r="8" fill="#fff" stroke="#d94646" stroke-width="2"/>
+        <line x1="90" y1="68" x2="104" y2="96" stroke="#d94646" stroke-width="2.5"/>
+        <circle cx="114" cy="98" r="9" fill="#fca5a5" stroke="#d94646" stroke-width="1.5"/>
+        <text x="114" y="101" text-anchor="middle" fill="#7f1d1d" font-size="8" font-weight="700">娃</text>
+        <text x="77" y="125" text-anchor="middle" fill="#d94646" font-size="9.5">20斤娃+远杠杆 = 爆压L5-S1</text>
+        <!-- 正确：蹲下贴胸 + 腰凳 -->
+        <path d="M222,112 L236,92 L218,78" fill="none" stroke="#2f7d65" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="218" y1="78" x2="226" y2="44" stroke="#2f7d65" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="228" cy="34" r="8" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <!-- 腰凳支撑块 -->
+        <rect x="226" y="68" width="22" height="10" rx="3" fill="#fbbf24"/>
+        <circle cx="242" cy="56" r="10" fill="#6ee7b7" stroke="#2f7d65" stroke-width="1.5"/>
+        <text x="242" y="59" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="700">娃</text>
+        <text x="243" y="125" text-anchor="middle" fill="#215d4b" font-size="9.5">屈膝发力+娃贴胸口+腰凳分压</text>
+      </svg>
+      <svg viewBox="0 0 320 116" style="width:100%;height:auto;display:block;margin-bottom:8px;">
+        <rect x="0" y="0" width="154" height="116" rx="10" fill="#fdecec"/>
+        <rect x="166" y="0" width="154" height="116" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="17" text-anchor="middle" fill="#d94646" font-size="11" font-weight="700">❌ 低头喂奶 / 悬空换尿布</text>
+        <text x="243" y="17" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 哺乳枕垫高 / 坐着操作</text>
+        <!-- 错误 -->
+        <path d="M46,94 L46,56 Q56,42 74,48" fill="none" stroke="#d94646" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="82" cy="54" r="9" fill="#fff" stroke="#d94646" stroke-width="2"/>
+        <ellipse cx="86" cy="82" rx="18" ry="8" fill="#fca5a5"/>
+        <text x="77" y="109" text-anchor="middle" fill="#d94646" font-size="9.5">低头45°盯娃半小时，C4-C7剧痛</text>
+        <!-- 正确 -->
+        <rect x="196" y="42" width="12" height="54" rx="4" fill="#a7f3d0"/>
+        <line x1="216" y1="94" x2="216" y2="48" stroke="#2f7d65" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="216" cy="36" r="9" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <rect x="224" y="68" width="38" height="16" rx="6" fill="#fbbf24"/>
+        <ellipse cx="243" cy="62" rx="16" ry="7" fill="#6ee7b7"/>
+        <text x="243" y="109" text-anchor="middle" fill="#215d4b" font-size="9.5">背靠大枕+哺乳枕把娃垫高到胸口</text>
+      </svg>`,
       points: [
         '<strong>抱 9 个月男宝（约 20 斤，占你体重 1/5）</strong>：绝不直腿弯腰从地垫/婴儿床捞娃！一定要<strong>先屈膝蹲下（或单膝跪地）→ 把娃紧紧贴近胸口 → 收小腹靠大腿发力站起</strong>。',
         '<strong>严禁单侧“顶胯抱”</strong>：把宝宝架在一侧胯骨上会让骨盆歪斜、直接挤伤 L5-S1！尽量<strong>双臂对称抱</strong>，或果断用<strong>带宽厚护腰的腰凳 / 双肩背带</strong>把重量分摊到骨盆上。',
@@ -103,6 +182,27 @@ window.GuideModule = (function () {
     },
     {
       id: 'mom_housework', icon: '🧹', title: '152cm 娇小身材做家务避坑（防仰头/防弯腰）', badge: '家务护脊',
+      svg: `<svg viewBox="0 0 320 132" style="width:100%;height:auto;display:block;margin-bottom:8px;">
+        <rect x="0" y="0" width="154" height="132" rx="10" fill="#fdecec"/>
+        <rect x="166" y="0" width="154" height="132" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="17" text-anchor="middle" fill="#d94646" font-size="11" font-weight="700">❌ 152cm 踮脚仰头晾高衣</text>
+        <text x="243" y="17" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 摇低衣架 + 洗碗踩矮踏</text>
+        <!-- 错误：高衣架+仰头 -->
+        <line x1="22" y1="30" x2="132" y2="30" stroke="#d94646" stroke-width="2.5"/>
+        <circle cx="70" cy="54" r="9" fill="#fff" stroke="#d94646" stroke-width="2"/>
+        <path d="M68,64 Q60,82 70,96 L68,114" fill="none" stroke="#d94646" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="72" y1="68" x2="96" y2="32" stroke="#d94646" stroke-width="2.5"/>
+        <text x="77" y="125" text-anchor="middle" fill="#d94646" font-size="9.5">脖子后仰卡死狭窄椎管，极易头晕</text>
+        <!-- 正确：衣架降到胸口 + 脚下小矮凳 -->
+        <line x1="184" y1="64" x2="298" y2="64" stroke="#2f7d65" stroke-width="2.5"/>
+        <circle cx="222" cy="46" r="9" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <line x1="222" y1="56" x2="222" y2="94" stroke="#2f7d65" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="222" y1="66" x2="254" y2="66" stroke="#2f7d65" stroke-width="2.5"/>
+        <line x1="222" y1="94" x2="216" y2="114" stroke="#2f7d65" stroke-width="3"/>
+        <line x1="222" y1="94" x2="238" y2="104" stroke="#2f7d65" stroke-width="3"/>
+        <rect x="234" y="104" width="22" height="10" rx="2" fill="#fbbf24"/>
+        <text x="243" y="125" text-anchor="middle" fill="#215d4b" font-size="9.5">衣架摇到胸口平视+单脚轮踩矮踏</text>
+      </svg>`,
       points: [
         '<strong>晾衣服（152cm 头号颈椎杀手！）</strong>：踮脚仰头挂高处衣服会直接挤压你本就略狭窄的 C4-C7 椎管！<strong>务必把晾衣架摇降到胸口高度再挂</strong>，或用长柄撑衣杆/稳固矮凳，<strong>严禁仰头晾衣</strong>！',
         '<strong>做饭 & 洗碗防耸肩/腰痛</strong>：台面偏高时注意<strong>沉肩、手肘贴近身体</strong>切菜洗碗；脚下放个小矮脚踏（约10cm高），<strong>左右脚轮流踩上去</strong>，能瞬间卸掉 L5-S1 一半压力！',
@@ -145,6 +245,30 @@ window.GuideModule = (function () {
     },
     {
       id: 'sleep', icon: '🛏️', title: '睡姿与枕头摆放（每天 8 小时修复）', badge: '零成本护脊',
+      svg: `<svg viewBox="0 0 320 120" style="width:100%;height:auto;display:block;margin-bottom:8px;">
+        <rect x="0" y="0" width="154" height="120" rx="10" fill="#e3f3ed"/>
+        <rect x="166" y="0" width="154" height="120" rx="10" fill="#e3f3ed"/>
+        <text x="77" y="17" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 仰睡：垫颈窝 + 膝下垫枕</text>
+        <text x="243" y="17" text-anchor="middle" fill="#215d4b" font-size="11" font-weight="700">✅ 侧睡：等肩宽 + 双膝夹枕</text>
+        <!-- 仰睡床面 -->
+        <line x1="12" y1="94" x2="142" y2="94" stroke="#2f7d65" stroke-width="2"/>
+        <!-- 颈枕 -->
+        <ellipse cx="36" cy="88" rx="12" ry="6" fill="#fbbf24"/>
+        <!-- 膝下薄枕 -->
+        <ellipse cx="106" cy="88" rx="14" ry="6" fill="#fbbf24"/>
+        <circle cx="28" cy="76" r="8" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <path d="M36,80 L84,84 L106,76 L132,90" fill="none" stroke="#2f7d65" stroke-width="3.5" stroke-linecap="round"/>
+        <text x="77" y="110" text-anchor="middle" fill="#215d4b" font-size="9.5">黄枕填满颈窝与膝下，L5-S1全卸压</text>
+        <!-- 侧睡床面 -->
+        <line x1="178" y1="94" x2="308" y2="94" stroke="#2f7d65" stroke-width="2"/>
+        <rect x="184" y="78" width="22" height="15" rx="4" fill="#fbbf24"/>
+        <circle cx="196" cy="70" r="8" fill="#fff" stroke="#2f7d65" stroke-width="2"/>
+        <line x1="204" y1="70" x2="262" y2="72" stroke="#2f7d65" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 双膝夹枕 -->
+        <ellipse cx="282" cy="76" rx="10" ry="7" fill="#fbbf24"/>
+        <line x1="262" y1="72" x2="294" y2="86" stroke="#2f7d65" stroke-width="3"/>
+        <text x="243" y="110" text-anchor="middle" fill="#215d4b" font-size="9.5">头颈成直线+双膝夹枕防腰椎扭转</text>
+      </svg>`,
       points: [
         '<strong>仰睡（最推荐）</strong>：枕头要垫在<strong>脖子后方凹陷处</strong>（不是只垫后脑勺！），压实后高度约一拳，保证下巴不仰不压；<strong>膝盖下方垫一个薄枕/卷起的毯子</strong>，L5-S1 压力瞬间减半！',
         '<strong>侧睡</strong>：枕头高度等于<strong>一侧肩膀的宽度</strong>（头颈与脊柱成一条水平直线）；<strong>双膝之间夹一个枕头</strong>，防止上方腿滑落带动腰椎扭转。',

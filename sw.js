@@ -1,10 +1,10 @@
-const CACHE_NAME = 'spine-guard-v14';
+const CACHE_NAME = 'spine-guard-v15';
 const ASSETS = [
   './',
   './index.html',
-  './app.js?v=14',
-  './guide.js?v=14',
-  './muscle3d.js?v=14',
+  './app.js?v=15',
+  './guide.js?v=15',
+  './muscle3d.js?v=15',
   './manifest.json',
   './assets/icon.svg',
   './assets/cervical_3d.jpg'
