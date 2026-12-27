@@ -90,10 +90,28 @@ window.GuideModule = (function () {
     }
   ];
 
-  // 24 小时护脊生活百科（坐姿 + 睡姿 + 日常 + 应急）
+  // 24 小时护脊生活百科（一拖二宝妈专属置顶 + 坐姿 + 睡姿 + 日常 + 应急）
   const DAILY_GUIDES = [
     {
-      id: 'sit', icon: '🪑', title: '正确坐姿全图解（办公/看电脑）', badge: '防复发占60%',
+      id: 'mom_baby', icon: '👶', title: '一拖二宝妈护脊指南（9月男宝 + 4岁大宝）', badge: '152cm 专属保命',
+      points: [
+        '<strong>抱 9 个月男宝（约 20 斤，占你体重 1/5）</strong>：绝不直腿弯腰从地垫/婴儿床捞娃！一定要<strong>先屈膝蹲下（或单膝跪地）→ 把娃紧紧贴近胸口 → 收小腹靠大腿发力站起</strong>。',
+        '<strong>严禁单侧“顶胯抱”</strong>：把宝宝架在一侧胯骨上会让骨盆歪斜、直接挤伤 L5-S1！尽量<strong>双臂对称抱</strong>，或果断用<strong>带宽厚护腰的腰凳 / 双肩背带</strong>把重量分摊到骨盆上。',
+        '<strong>换尿布 & 喂奶防颈痛</strong>：换尿布务必在齐腰高台面，或在床边<strong>单膝跪着/坐着换</strong>，绝不弯腰 45° 悬空！喂奶/哄睡用<strong>哺乳枕把娃垫高到胸口</strong>，背靠稳椅背，绝不低头死盯 30 分钟。',
+        '<strong>带 4 岁大宝巧省力</strong>：大宝要抱时，<strong>坐下来让她坐你腿上抱</strong>，绝不站着抱大宝；给大宝洗头、穿鞋、梳头时，自己<strong>坐小板凳平视操作</strong>，并多让 4 岁姐姐当“小帮手”一起收玩具！'
+      ]
+    },
+    {
+      id: 'mom_housework', icon: '🧹', title: '152cm 娇小身材做家务避坑（防仰头/防弯腰）', badge: '家务护脊',
+      points: [
+        '<strong>晾衣服（152cm 头号颈椎杀手！）</strong>：踮脚仰头挂高处衣服会直接挤压你本就略狭窄的 C4-C7 椎管！<strong>务必把晾衣架摇降到胸口高度再挂</strong>，或用长柄撑衣杆/稳固矮凳，<strong>严禁仰头晾衣</strong>！',
+        '<strong>做饭 & 洗碗防耸肩/腰痛</strong>：台面偏高时注意<strong>沉肩、手肘贴近身体</strong>切菜洗碗；脚下放个小矮脚踏（约10cm高），<strong>左右脚轮流踩上去</strong>，能瞬间卸掉 L5-S1 一半压力！',
+        '<strong>拖地 & 收满地玩具</strong>：用<strong>长柄免手洗拖把</strong>（挺直腰拖，绝不弯腰擦地）；收地垫上的玩具时<strong>直接坐地上或坐小板凳</strong>收，绝不反复弯腰捡几十次。',
+        '<strong>拎菜 & 抱重物</strong>：买菜用拉杆小推车，或者左右手平均分摊重量；拿低处重物一律<strong>屈膝蹲下贴身抱起</strong>。'
+      ]
+    },
+    {
+      id: 'sit', icon: '🪑', title: '正确坐姿全图解（办公/休息看手机）', badge: '防复发关键',
       svg: `<svg viewBox="0 0 320 135" style="width:100%;height:auto;display:block;margin-bottom:8px;">
         <rect x="0" y="0" width="154" height="135" rx="10" fill="#fdecec"/>
         <rect x="166" y="0" width="154" height="135" rx="10" fill="#e3f3ed"/>

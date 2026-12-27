@@ -357,9 +357,14 @@
           </div>
           <span id="todayStatusBadge" class="badge badge-amber">待打卡</span>
         </div>
-        <div class="phase-pill" onclick="togglePhase()" title="点击切换当前进阶阶段">
-          <span id="phaseLabel">🌱 第1-2周：神经激活期（YWTL徒手）</span>
-          <span style="opacity:.75">⇄ 切换</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+          <div class="phase-pill" style="margin-top:0;" onclick="togglePhase()" title="点击切换当前进阶阶段">
+            <span id="phaseLabel">🌱 第1-2周：神经激活期（YWTL徒手）</span>
+            <span style="opacity:.75">⇄</span>
+          </div>
+          <div class="phase-pill" style="margin-top:0; background:rgba(254,245,231,0.22);" onclick="toggleMomLite()" title="独自一拖二太累时可一键切换5分钟保命版">
+            <span id="momLiteLabel">🤱 带娃太累？切5分钟极简保命版</span>
+          </div>
         </div>
         <!-- 灵活调休切换条 -->
         <div id="daySwitcher" class="day-switcher"></div>
@@ -373,8 +378,8 @@
         <!-- 日常护脊微习惯 -->
         <div class="card">
           <div class="card-head">
-            <div class="card-title">🌿 今日护脊小习惯</div>
-            <span id="habitCountBadge" class="badge badge-green">0/4</span>
+            <div class="card-title">🌿 今日带娃 & 家务护脊习惯</div>
+            <span id="habitCountBadge" class="badge badge-green">0/5</span>
           </div>
           <div id="habitList"></div>
         </div>
@@ -579,8 +584,8 @@
     <div id="modalBox" class="modal-box" onclick="event.stopPropagation()"></div>
   </div>
 
-  <script src="./muscle3d.js?v=13"></script>
-  <script src="./guide.js?v=13"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./muscle3d.js?v=14"></script>
+  <script src="./guide.js?v=14"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>

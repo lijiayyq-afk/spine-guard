@@ -134,10 +134,11 @@ const SCHEDULE = {
 const WEEK_ORDER = [5, 6, 0, 1, 2, 3, 4];
 
 const HABITS = [
-  '电脑屏幕上沿与眼睛齐平，手肘有桌面支撑',
-  '刷手机举过胸口，拒绝低头当乌龟颈',
-  '久坐每 40 分钟起身走 2 分钟 + 做 5 次收下巴',
-  '仰睡枕头垫在颈后凹陷处 / 侧睡等肩宽'
+  '抱 9 月男宝先屈膝贴胸站起，不用单侧顶胯抱（多用腰凳）',
+  '摇低晾衣架到胸口高度再晾衣，严禁踮脚仰头挤压颈椎',
+  '换尿布/给大宝穿鞋/收玩具时坐小凳或跪姿，不弯腰硬扛',
+  '洗碗做饭轮流单脚踩小矮踏减腰压，刷手机举过胸口不低头',
+  '仰睡颈后垫枕+膝下垫薄枕给 L5-S1 卸压 / 侧睡双膝夹枕'
 ];
 
 const MOODS = [
@@ -170,10 +171,10 @@ function loadState() {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return Object.assign({ phase: 1, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} }, parsed);
+      return Object.assign({ phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} }, parsed);
     }
   } catch (e) {}
-  return { phase: 1, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} };
+  return { phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} };
 }
 
 function saveState() {
@@ -297,7 +298,10 @@ function switchTab(tab) {
 
 // ================== 渲染今日练 ==================
 function renderToday() {
-  const plan = SCHEDULE[activeDow];
+  const basePlan = SCHEDULE[activeDow];
+  const plan = state.momLite
+    ? { dow: basePlan.dow, title: '🤱 5分钟宝妈极简保命版', desc: '独自一拖二太累时专属！只做最核心 3 招松解颈腰，5 分钟就能稳稳护脊不断签', list: [9, 2, 8] }
+    : basePlan;
   const now = new Date();
   const dowNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   document.getElementById('todayDateLabel').textContent = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 · 今天是${dowNames[now.getDay()]}`;
@@ -317,6 +321,10 @@ function renderToday() {
   document.getElementById('phaseLabel').textContent = state.phase === 1
     ? '🌱 第1-2周：神经激活期（YWTL徒手）'
     : '💪 第3-4周：稳步强化期（YWTL可持1kg哑铃）';
+  const momBtn = document.getElementById('momLiteLabel');
+  if (momBtn) {
+    momBtn.textContent = state.momLite ? '✨ 已开5分钟极简版（点此回完整版）' : '🤱 带娃太累？切5分钟极简保命版';
+  }
 
   // 灵活调休条（从周五起步排序）
   document.getElementById('daySwitcher').innerHTML = WEEK_ORDER.map(d => {
@@ -392,6 +400,12 @@ function overrideDay(dow) {
 
 function togglePhase() {
   state.phase = state.phase === 1 ? 2 : 1;
+  saveState();
+  renderToday();
+}
+
+function toggleMomLite() {
+  state.momLite = !state.momLite;
   saveState();
   renderToday();
 }
@@ -938,7 +952,7 @@ function showDayLog(ds) {
         <strong>${ds} · ${log.dowTitle}</strong>
         <span class="badge ${log.paused ? 'badge-red' : 'badge-green'}">${log.paused ? '保护暂停' : moodObj.emoji + ' ' + moodObj.label}</span>
       </div>
-      <div>颈腰舒适度：<strong>${log.score} / 10 分</strong> ｜ 护脊习惯：${log.habitsCount || 0}/4</div>
+      <div>颈腰舒适度：<strong>${log.score} / 10 分</strong> ｜ 护脊习惯：${log.habitsCount || 0}/${HABITS.length}</div>
       ${log.redFlags && log.redFlags.length ? `<div style="color:var(--danger); margin-top:4px;">红线提示：${log.redFlags.join('、')}</div>` : ''}
       ${log.note ? `<div style="margin-top:6px; color:var(--muted);">笔记：${log.note}</div>` : ''}
       ${log.photo ? `<img src="${log.photo}" style="max-height:140px; border-radius:8px; margin-top:8px; cursor:zoom-in;" onclick="openImgModal(this.src)" />` : ''}
@@ -1037,7 +1051,7 @@ function closeModal() { document.getElementById('modalMask').classList.remove('s
 renderToday();
 renderPlanTab();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=13').then(reg => {
+  navigator.serviceWorker.register('./sw.js?v=14').then(reg => {
     reg.update();
   }).catch(() => {});
   let swReloaded = false;

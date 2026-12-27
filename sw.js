@@ -1,10 +1,10 @@
-const CACHE_NAME = 'spine-guard-v13';
+const CACHE_NAME = 'spine-guard-v14';
 const ASSETS = [
   './',
   './index.html',
-  './app.js?v=13',
-  './guide.js?v=13',
-  './muscle3d.js?v=13',
+  './app.js?v=14',
+  './guide.js?v=14',
+  './muscle3d.js?v=14',
   './manifest.json',
   './assets/icon.svg',
   './assets/cervical_3d.jpg'
@@ -24,7 +24,6 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 强制网络优先（绕过HTTP旧缓存），断网时再走离线缓存
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
