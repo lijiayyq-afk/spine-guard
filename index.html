@@ -358,7 +358,11 @@
           <span id="todayStatusBadge" class="badge badge-amber">待打卡</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-          <div class="phase-pill" style="margin-top:0;" onclick="togglePhase()" title="点击切换当前进阶阶段">
+          <div class="phase-pill" style="margin-top:0; background:rgba(255,255,255,0.24); font-weight:700;" onclick="togglePlanVersion()" title="一键无损切换新版专家防呆版与旧版经典进阶版">
+            <span id="versionLabel">🛡️ 专家防呆安全版</span>
+            <span style="opacity:.85">⇄ 切旧版</span>
+          </div>
+          <div id="phasePillWrap" class="phase-pill" style="margin-top:0;" onclick="togglePhase()" title="点击切换当前进阶阶段">
             <span id="phaseLabel">🌱 第1-2周：神经激活期（YWTL徒手）</span>
             <span style="opacity:.75">⇄</span>
           </div>
@@ -372,6 +376,16 @@
 
       <!-- 今日动作清单 -->
       <div id="todayExerciseList"></div>
+
+      <!-- 带娃间隙 · 1分钟微运动零食（Exercise Snacks） -->
+      <div class="card" id="snacksCard" style="background:linear-gradient(135deg,#f8fbf9 0%,#ffffff 100%); border-color:#cde2d7;">
+        <div class="card-head">
+          <div class="card-title">⚡ 带娃间隙 · 1分钟微运动零食</div>
+          <span id="snackCountBadge" class="badge badge-green">0/4</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">没空连练 12 分钟？每天把这 4 颗“微运动零食”塞进带娃间隙，对防止椎间盘受压变形的临床效果甚至超过周末突击锻炼！</p>
+        <div id="snacksList"></div>
+      </div>
 
       <!-- 桌面端两栏：左护脊习惯，右今日打卡 -->
       <div class="two-col">
@@ -432,33 +446,36 @@
     <section id="tab-plan" class="tab-panel">
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🩺 我的颈腰椎核磁档案</div>
-          <span class="badge badge-green">34岁 · 1kg哑铃</span>
+          <div class="card-title">🩺 我的颈腰椎核磁档案 & 版本切换</div>
+          <button id="planVersionSwitchBtn" class="btn btn-primary" onclick="togglePlanVersion()">⇄ 切回旧版</button>
         </div>
-        <div style="font-size:13px; color:var(--text); space-y:6px;">
+        <div style="font-size:13px; color:var(--text);">
+          <p style="margin:4px 0;"><strong>• 个人基线：</strong>34岁 · 152cm / 50kg · 独自一拖二（9月男宝 + 4岁大宝）+ 全部家务。</p>
           <p style="margin:4px 0;"><strong>• 颈椎（2026-07-03）：</strong>C4-5、C5-6、C6-7 椎间盘向后突出，生理弯曲变直，椎管局部略狭窄；<span style="color:var(--primary); font-weight:600;">颈髓信号无殊、无骨质增生</span>。</p>
           <p style="margin:4px 0;"><strong>• 腰椎（2026-07-23）：</strong>L5-S1 椎间盘轻度膨隆，生理弯曲变直；<span style="color:var(--primary); font-weight:600;">椎管无明显狭窄，早期可逆</span>。</p>
-          <p style="margin:8px 0 0; padding:8px 10px; border-radius:10px; background:var(--accent-light); color:#8d5210; font-size:12.5px;">
-            <strong>三大铁律：</strong>① 全程沉肩防耸肩 ② 严禁仰卧起坐/卷腹/直立划船/过度仰头 ③ 宁慢勿快，发力后顶峰停顿 2~3 秒。
-          </p>
+          <p id="versionNoteBox" style="margin:8px 0 0; padding:8px 10px; border-radius:10px; background:var(--primary-light); color:var(--primary-dark); font-size:12.5px;"></p>
         </div>
       </div>
+
+      <div id="principlesCard" class="card"></div>
 
       <div class="card">
         <div class="card-head">
           <div class="card-title">📆 一周循环课表</div>
-          <span class="badge badge-amber">每天 20 分钟</span>
+          <span id="planDurationBadge" class="badge badge-amber">每天约 12 分钟</span>
         </div>
         <div id="weekOverview" style="font-size:13px;"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">📚 全部 9 个黄金动作库</div>
-          <span class="badge badge-green">含 B 站讲解</span>
+          <div id="libraryTitle" class="card-title">📚 专家防呆核心动作库</div>
+          <span class="badge badge-green">国家队/PT 视频核验</span>
         </div>
         <div id="allExerciseLibrary"></div>
       </div>
+
+      <div id="redFlagsCard" class="card" style="background:var(--danger-light); border-color:#f5bcbc;"></div>
     </section>
 
     <!-- ================= TAB 3: 肌肉图 ================= -->
@@ -584,8 +601,9 @@
     <div id="modalBox" class="modal-box" onclick="event.stopPropagation()"></div>
   </div>
 
-  <script src="./muscle3d.js?v=15"></script>
-  <script src="./guide.js?v=15"></script>
-  <script src="./app.js?v=15"></script>
+  <script src="./data_v2.js?v=16"></script>
+  <script src="./muscle3d.js?v=16"></script>
+  <script src="./guide.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>

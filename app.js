@@ -171,10 +171,43 @@ function loadState() {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return Object.assign({ phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} }, parsed);
+      return Object.assign({ planVersion: 'v2', phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, snacksDone: {}, dayOverrides: {} }, parsed);
     }
   } catch (e) {}
-  return { phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, dayOverrides: {} };
+  return { planVersion: 'v2', phase: 1, momLite: false, logs: {}, setsDone: {}, habitsDone: {}, snacksDone: {}, dayOverrides: {} };
+}
+
+function getActiveExercises() {
+  return (state.planVersion === 'v2' && window.DATA_V2) ? DATA_V2.exercises : EXERCISES;
+}
+
+function getActiveSchedule() {
+  return (state.planVersion === 'v2' && window.DATA_V2) ? DATA_V2.schedule : SCHEDULE;
+}
+
+function findExerciseById(id) {
+  return (window.DATA_V2 && DATA_V2.exercises[id]) || EXERCISES[id];
+}
+
+function togglePlanVersion() {
+  stopCoach();
+  state.planVersion = state.planVersion === 'v2' ? 'v1' : 'v2';
+  saveState();
+  renderToday();
+  renderPlanTab();
+  openModal(`
+    <div style="text-align:center;">
+      <div style="font-size:40px; margin-bottom:6px;">${state.planVersion === 'v2' ? '🛡️' : '💪'}</div>
+      <h3 style="margin:0 0 8px;">已切换至「${state.planVersion === 'v2' ? '专家防呆安全版（新版）' : '经典进阶版（旧版）'}」</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+        ${state.planVersion === 'v2'
+          ? '6 大物理卡尺防呆动作 + 国家队/PT 核验零器械视频，零门槛防代偿，最适合独自一拖二起步！'
+          : '已为你切回原来的 9 动作经典进阶版（含死虫式、鸟狗式、YWTL 与 1kg 哑铃塑形）。'}
+        <br/><br/>你的所有历史打卡记录 100% 完整保留，随时可以无损来回切换！
+      </p>
+      <button class="btn btn-primary btn-lg" onclick="closeModal()">我知道了</button>
+    </div>
+  `);
 }
 
 function saveState() {
@@ -298,9 +331,16 @@ function switchTab(tab) {
 
 // ================== 渲染今日练 ==================
 function renderToday() {
-  const basePlan = SCHEDULE[activeDow];
+  const isV2 = state.planVersion === 'v2' && !!window.DATA_V2;
+  const activeSched = getActiveSchedule();
+  const basePlan = activeSched[activeDow];
   const plan = state.momLite
-    ? { dow: basePlan.dow, title: '🤱 5分钟宝妈极简保命版', desc: '独自一拖二太累时专属！只做最核心 3 招松解颈腰，5 分钟就能稳稳护脊不断签', list: [9, 2, 8] }
+    ? {
+        dow: basePlan.dow,
+        title: '🤱 5分钟宝妈极简保命版',
+        desc: '独自一拖二太累时专属！只做最核心 3 招松解颈腰，5 分钟就能稳稳护脊不断签',
+        list: isV2 ? [101, 102, 103] : [9, 2, 8]
+      }
     : basePlan;
   const now = new Date();
   const dowNames = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -318,6 +358,13 @@ function renderToday() {
     badge.className = 'badge badge-amber';
   }
 
+  const verLbl = document.getElementById('versionLabel');
+  if (verLbl) {
+    verLbl.textContent = isV2 ? '🛡️ 专家防呆安全版' : '💪 经典进阶旧版';
+    verLbl.nextElementSibling.textContent = isV2 ? '⇄ 切回旧版' : '⇄ 切新版';
+  }
+  const phaseWrap = document.getElementById('phasePillWrap');
+  if (phaseWrap) phaseWrap.style.display = isV2 ? 'none' : 'inline-flex';
   document.getElementById('phaseLabel').textContent = state.phase === 1
     ? '🌱 第1-2周：神经激活期（YWTL徒手）'
     : '💪 第3-4周：稳步强化期（YWTL可持1kg哑铃）';
@@ -329,7 +376,7 @@ function renderToday() {
   // 灵活调休条（从周五起步排序）
   document.getElementById('daySwitcher').innerHTML = WEEK_ORDER.map(d => {
     const isToday = d === new Date().getDay();
-    return `<button class="day-chip ${d === activeDow ? 'active' : ''}" onclick="overrideDay(${d})">${SCHEDULE[d].dow}${isToday ? '(今)' : ''}</button>`;
+    return `<button class="day-chip ${d === activeDow ? 'active' : ''}" onclick="overrideDay(${d})">${activeSched[d].dow}${isToday ? '(今)' : ''}</button>`;
   }).join('');
 
   // 今日动作卡片
@@ -338,15 +385,16 @@ function renderToday() {
   if (!plan.list.length) {
     listEl.innerHTML = `<div class="card" style="text-align:center; padding:28px 16px;">
       <div style="font-size:34px; margin-bottom:6px;">☁️</div>
-      <div style="font-weight:700; font-size:16px;">今天是完全休息日</div>
-      <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">肌肉与椎间盘在休息时完成修复。保持下方护脊小习惯，也可以直接点“完成今日打卡”记录休息日体感！</p>
+      <div style="font-weight:700; font-size:16px;">今天是完全休息修复日</div>
+      <p style="font-size:13px; color:var(--muted); margin:6px 0 0;">肌肉与椎间盘在休息时完成修复。带娃间隙可按需吃几颗下方“1分钟微运动零食”，晚上直接打卡记录休息日体感！</p>
     </div>`;
   } else {
     listEl.innerHTML = plan.list.map((id, idx) => {
-      const ex = EXERCISES[id];
+      const ex = findExerciseById(id);
       const doneArr = setsMap[id] || [];
       const allDone = doneArr.length >= ex.sets;
       const phaseHint = id === 3 ? `<div style="margin-top:6px; padding:6px 9px; border-radius:8px; background:var(--accent-light); color:#8d5210; font-size:12px;">${state.phase === 1 ? ex.phaseNote1 : ex.phaseNote2}</div>` : '';
+      const caliperBox = ex.caliper ? `<div style="margin-top:7px; padding:7px 10px; border-radius:9px; background:var(--primary-light); color:var(--primary-dark); font-size:12.5px;"><strong>📏 物理卡尺防呆标准：</strong>${ex.caliper}</div>` : '';
 
       const dotsHtml = Array.from({ length: ex.sets }, (_, sIdx) => {
         const isDone = doneArr.includes(sIdx);
@@ -366,9 +414,10 @@ function renderToday() {
                 <div class="ex-meta">靶向：${ex.target} · ${ex.reps}</div>
               </div>
             </div>
-            <button class="btn" style="padding:5px 9px;" onclick="toggleTip(${id})">要点 ▾</button>
+            <button class="btn" style="padding:5px 9px;" onclick="toggleTip(${id})">详解 ▾</button>
           </div>
           ${phaseHint}
+          ${caliperBox}
           <div class="ex-actions">
             <div class="sets-row">${dotsHtml}</div>
           </div>
@@ -378,17 +427,85 @@ function renderToday() {
             ${videoBtns}
           </div>
           <div id="tip-${id}" class="ex-tips">
+            ${ex.science ? `<p><strong>🔬 医学原理：</strong>${ex.science}</p>` : ''}
             <p><strong>💡 动作要领：</strong>${ex.tip}</p>
             <p><strong style="color:var(--primary);">✅ 练对感觉：</strong>${ex.rightFeel}</p>
-            <p><strong style="color:var(--danger);">❌ 避坑提醒：</strong>${ex.wrongFeel}</p>
+            <p><strong style="color:var(--danger);">❌ 避坑红线：</strong>${ex.wrongFeel}</p>
+            ${ex.upgradeRule ? `<p style="color:#8d5210;"><strong>🎯 2~4周进阶旧版达标线：</strong>${ex.upgradeRule}</p>` : ''}
           </div>
         </div>
       `;
     }).join('');
   }
 
+  renderSnacks();
   renderHabits();
   renderCheckinForm();
+}
+
+function renderSnacks() {
+  const box = document.getElementById('snacksList');
+  if (!box || !window.DATA_V2) return;
+  const done = state.snacksDone[todayStr] || [];
+  document.getElementById('snackCountBadge').textContent = `${done.length}/${DATA_V2.snacks.length}`;
+  box.innerHTML = DATA_V2.snacks.map(s => {
+    const ck = done.includes(s.id);
+    return `
+      <div style="padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid ${ck?'var(--primary)':'var(--border)'}; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="font-size:12px; color:var(--primary-dark); font-weight:700;">${s.anchor}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-amber" style="padding:4px 9px; font-size:11.5px;" onclick="startSnackTimer('${s.name}', ${s.sec})">⏱ ${s.sec}秒</button>
+            <button class="btn ${ck?'btn-primary':''}" style="padding:4px 9px; font-size:11.5px;" onclick="toggleSnack('${s.id}')">${ck?'✓ 已完成':'打卡'}</button>
+          </div>
+        </div>
+        <div style="font-size:14px; font-weight:700; margin:3px 0 4px;">${s.name}</div>
+        <div style="font-size:12.5px; color:var(--text);">${s.cue}</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">✨ ${s.benefit}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleSnack(id) {
+  const done = state.snacksDone[todayStr] || [];
+  const idx = done.indexOf(id);
+  if (idx >= 0) done.splice(idx, 1); else { done.push(id); playDing(1); }
+  state.snacksDone[todayStr] = done;
+  saveState();
+  renderSnacks();
+}
+
+function startSnackTimer(name, sec) {
+  getAudioCtx();
+  requestWakeLock();
+  clearInterval(coach.timer);
+  coach = { active: true, paused: false, timer: null, exId: null, setIdx: 0, repIdx: 1, phase: 'snack', remain: sec, total: sec, snackName: name };
+  document.getElementById('timerBar').classList.add('show');
+  document.getElementById('coachPauseBtn').textContent = '⏸ 暂停';
+  document.getElementById('coachPhaseBadge').textContent = '⚡ 1分钟微运动减压';
+  document.getElementById('coachPhaseBadge').className = 'coach-phase';
+  document.getElementById('coachStepText').textContent = '碎片化护脊充电';
+  document.getElementById('timerTitle').textContent = name;
+  speakText(`开始微运动，${name}，${sec}秒`);
+  const updateSnackUI = () => {
+    document.getElementById('timerTime').textContent = String(Math.max(0, coach.remain)).padStart(2, '0') + 's';
+    const pct = ((coach.total - coach.remain) / coach.total) * 100;
+    document.getElementById('coachProgress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  };
+  updateSnackUI();
+  coach.timer = setInterval(() => {
+    if (!coach.active || coach.paused) return;
+    coach.remain--;
+    updateSnackUI();
+    if (coach.remain > 0 && coach.remain <= 3) playBeat('tick');
+    if (coach.remain <= 0) {
+      playBeat('setDone');
+      vibratePhone([200, 120, 200]);
+      speakText(`太棒了，${name}完成！`);
+      stopCoach(true);
+    }
+  }, 1000);
 }
 
 function overrideDay(dow) {
@@ -530,7 +647,7 @@ function submitCheckin() {
   const paused = selectedRedFlags.length > 0;
   state.logs[todayStr] = {
     date: todayStr,
-    dowTitle: SCHEDULE[activeDow].title,
+    dowTitle: state.momLite ? '5分钟宝妈极简保命版' : getActiveSchedule()[activeDow].title,
     mood: selectedMood,
     score,
     redFlags: [...selectedRedFlags],
@@ -577,7 +694,7 @@ function getRepCue(cfg, repIdx) {
 function startAutoCoach(exId) {
   getAudioCtx();
   requestWakeLock();
-  const ex = EXERCISES[exId];
+  const ex = findExerciseById(exId);
   if (!ex) return;
   clearInterval(coach.timer);
 
@@ -602,7 +719,7 @@ function startAutoCoach(exId) {
 
 function coachTick() {
   if (!coach.active || coach.paused) return;
-  const ex = EXERCISES[coach.exId];
+  const ex = findExerciseById(coach.exId);
 
   coach.remain--;
   if (coach.remain > 0) {
@@ -628,7 +745,7 @@ function coachTick() {
 }
 
 function advanceCoachPhase() {
-  const ex = EXERCISES[coach.exId];
+  const ex = findExerciseById(coach.exId);
   const cfg = ex.coach;
 
   if (coach.phase === 'prep') {
@@ -689,7 +806,7 @@ function markSetDoneAuto(exId, setIdx) {
 }
 
 function updateCoachUI() {
-  const ex = EXERCISES[coach.exId];
+  const ex = findExerciseById(coach.exId);
   if (!ex) return;
   const cfg = ex.coach;
   const badge = document.getElementById('coachPhaseBadge');
@@ -731,9 +848,9 @@ function toggleCoachVoice() {
 
 function skipCoachPhase() {
   if (!coach.active) return;
+  if (coach.phase === 'snack') { stopCoach(); return; }
   if (coach.phase === 'hold' || coach.phase === 'relax') {
-    // 直接跳到本组结束或休息
-    coach.repIdx = EXERCISES[coach.exId].coach.reps;
+    coach.repIdx = findExerciseById(coach.exId).coach.reps;
     coach.phase = 'relax';
   }
   advanceCoachPhase();
@@ -874,24 +991,67 @@ function stopSitReminder() {
 
 // ================== 渲染全方案 Tab ==================
 function renderPlanTab() {
+  const isV2 = state.planVersion === 'v2' && !!window.DATA_V2;
+  const activeSched = getActiveSchedule();
+  const activeExMap = getActiveExercises();
+
+  const swBtn = document.getElementById('planVersionSwitchBtn');
+  if (swBtn) swBtn.textContent = isV2 ? '⇄ 切回旧版（进阶）' : '⇄ 切回新版（安全）';
+  const vNote = document.getElementById('versionNoteBox');
+  if (vNote) {
+    vNote.innerHTML = isV2
+      ? '<strong>当前模式：🛡️ 专家防呆安全版（默认推荐）</strong> — 采用“墙面/地面/毛巾物理卡尺”防呆法，零失误门槛，极度适合独自一拖二起步！所有打卡数据与旧版 100% 互通。'
+      : '<strong>当前模式：💪 经典进阶旧版</strong> — 包含完整死虫式、鸟狗式、YWTL 与 1kg 哑铃塑形。如果觉得部分动作偏难或容易代偿，随时可一键切回「🛡️ 专家防呆安全版」！';
+  }
+  const durBadge = document.getElementById('planDurationBadge');
+  if (durBadge) durBadge.textContent = isV2 ? '每天 5~12 分钟（可拆分）' : '每天约 20 分钟';
+  const libTitle = document.getElementById('libraryTitle');
+  if (libTitle) libTitle.textContent = isV2 ? '📚 专家防呆 6 大核心动作库' : '📚 经典进阶 9 大动作库';
+
+  const pCard = document.getElementById('principlesCard');
+  if (pCard && window.DATA_V2) {
+    pCard.innerHTML = `
+      <div class="card-head">
+        <div class="card-title">🏛️ 循证康复底层哲学（Jull & McGill 体系）</div>
+        <span class="badge badge-green">专家级标准</span>
+      </div>
+      ${DATA_V2.principles.map(p => `<div style="padding:8px 10px; border-radius:10px; background:var(--bg); margin-bottom:7px; font-size:13px;"><strong style="color:var(--primary-dark);">${p.title}</strong><div style="margin-top:2px; color:var(--text);">${p.desc}</div></div>`).join('')}
+    `;
+  }
+
   document.getElementById('weekOverview').innerHTML = WEEK_ORDER.map(d => {
-    const p = SCHEDULE[d];
+    const p = activeSched[d];
     return `<div style="display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--border);">
       <strong style="width:42px; color:var(--primary);">${p.dow}</strong>
-      <span style="flex:1;"><strong>${p.title}</strong><br/><span style="font-size:12px; color:var(--muted);">${p.list.length ? p.list.map(i => EXERCISES[i].name.split(' ')[0]).join(' → ') : '充分休息修复'}</span></span>
+      <span style="flex:1;"><strong>${p.title}</strong><br/><span style="font-size:12px; color:var(--muted);">${p.list.length ? p.list.map(i => findExerciseById(i).name.split('（')[0].split(' (')[0]).join(' → ') : '充分休息修复'}</span></span>
     </div>`;
   }).join('');
 
-  document.getElementById('allExerciseLibrary').innerHTML = Object.values(EXERCISES).map(ex => `
-    <div style="padding:11px 0; border-bottom:1px solid var(--border);">
-      <div style="font-weight:700; font-size:14.5px;">${ex.id}. ${ex.name}</div>
-      <div style="font-size:12px; color:var(--muted); margin:2px 0 6px;">靶向：${ex.target} ｜ 建议：${ex.sets}组 · ${ex.reps}</div>
-      <div style="font-size:12.5px; margin-bottom:7px;">${ex.tip}</div>
+  document.getElementById('allExerciseLibrary').innerHTML = Object.values(activeExMap).map((ex, idx) => `
+    <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+      <div style="font-weight:700; font-size:14.5px;">${idx + 1}. ${ex.name}</div>
+      <div style="font-size:12px; color:var(--muted); margin:2px 0 6px;">靶向：${ex.target} ｜ 处方：${ex.sets}组 · ${ex.reps}</div>
+      ${ex.caliper ? `<div style="font-size:12.5px; padding:6px 9px; border-radius:8px; background:var(--primary-light); color:var(--primary-dark); margin-bottom:6px;"><strong>📏 物理卡尺：</strong>${ex.caliper}</div>` : ''}
+      <div style="font-size:12.5px; margin-bottom:6px;">${ex.tip}</div>
+      ${ex.upgradeRule ? `<div style="font-size:12px; color:#8d5210; margin-bottom:7px;"><strong>🎯 2~4周进阶旧版达标标准：</strong>${ex.upgradeRule}</div>` : ''}
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         ${ex.videos.map(v => `<a class="btn" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join('')}
       </div>
     </div>
   `).join('');
+
+  const rfCard = document.getElementById('redFlagsCard');
+  if (rfCard && window.DATA_V2) {
+    rfCard.innerHTML = `
+      <div class="card-head">
+        <div class="card-title" style="color:var(--danger);">⚠️ 居家康复安全红旗警示（Red Flags）</div>
+        <span class="badge badge-red">出现立刻就医</span>
+      </div>
+      <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text); line-height:1.6;">
+        ${DATA_V2.redFlagsGuide.map(item => `<li style="margin-bottom:4px;">${item}</li>`).join('')}
+      </ul>
+    `;
+  }
 }
 
 // ================== 打卡录：统计 + 日历 + 趋势图 ==================
@@ -1051,7 +1211,7 @@ function closeModal() { document.getElementById('modalMask').classList.remove('s
 renderToday();
 renderPlanTab();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js?v=15').then(reg => {
+  navigator.serviceWorker.register('./sw.js?v=16').then(reg => {
     reg.update();
   }).catch(() => {});
   let swReloaded = false;
